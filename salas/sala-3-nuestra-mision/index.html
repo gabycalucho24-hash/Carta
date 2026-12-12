@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Sala III · Nuestra misión</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤</text></svg>">
+  <link rel="stylesheet" href="../../recursos/css/base.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <canvas id="juego"></canvas>
+
+  <!-- Briefing -->
+  <section id="briefing" class="briefing">
+    <div class="tarjeta">
+      <small>Misión especial · Modo sin violencia</small>
+      <h1 id="nombreMision"></h1>
+      <p id="textoBriefing"></p>
+      <ul class="lista-brief">
+        <li>❤️ Encuentra los corazones escondidos (busca en los arbustos)</li>
+        <li>📸 Recoge los recuerdos en cada lugar del mapa</li>
+        <li>🗼 Responde las preguntas de la Torre del Saber</li>
+        <li>🎁 Desbloquea recompensas y encuentra la caja especial</li>
+      </ul>
+      <p class="controles">⬆⬇⬅➡ o WASD para moverte · también puedes hacer clic en el mapa</p>
+      <button class="btn-juego" id="btnComenzar">¡COMENZAR!</button>
+    </div>
+  </section>
+
+  <button class="btn-juego btn-saltar oculto" id="btnSaltar">¡SALTAR DEL AUTOBÚS! <small>(espacio)</small></button>
+
+  <div id="hudMisiones" class="hud-misiones oculto"></div>
+  <canvas id="minimapa" class="minimapa3 oculto" width="200" height="150"></canvas>
+
+  <!-- Pantalla final -->
+  <section id="victoria" class="victoria oculto">
+    <canvas id="fuegos"></canvas>
+    <div class="rayos"></div>
+    <div class="victoria-texto">
+      <div class="numero">#1</div>
+      <h1 id="tituloFinal"></h1>
+      <h2 id="subFinal"></h2>
+      <p id="mensajeFinal"></p>
+      <div id="estadisticas" class="estadisticas"></div>
+      <div class="botones-final">
+        <a class="btn-juego" href="../../index.html?desde=3">VOLVER AL MUSEO</a>
+        <button class="btn-juego secundario" id="btnOtraVez">JUGAR OTRA VEZ</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="../../recursos/js/progreso.js"></script>
+  <script src="../../recursos/js/comun.js"></script>
+  <script src="contenido.js"></script>
+  <script src="sala.js"></script>
+</body>
+</html>

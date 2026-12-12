@@ -1,0 +1,72 @@
+/* SALA 3 · NUESTRA MISIÓN (inspiración Battle Royale, sin violencia) */
+@import url('https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap');
+:root { --juego: 'Luckiest Guy', 'Impact', sans-serif; --azul: #1b2a6b; --amarillo: #ffd23f; }
+body { background: #142060; }
+#juego { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+.btn-juego {
+  font: 400 1.4rem var(--juego); letter-spacing: .04em; color: #1b1b3a; background: linear-gradient(#ffe46b, #ffb703); border: 0; padding: 14px 32px;
+  border-radius: 10px; box-shadow: 0 6px 0 #b86f00, 0 10px 24px rgba(0, 0, 0, .4); transform: skew(-6deg); text-decoration: none; display: inline-block; transition: transform .15s;
+}
+.btn-juego:hover { transform: skew(-6deg) translateY(-3px) scale(1.04); }
+.btn-juego:active { transform: skew(-6deg) translateY(3px); box-shadow: 0 2px 0 #b86f00; }
+.btn-juego.secundario { background: linear-gradient(#8fd3ff, #3a86ff); box-shadow: 0 6px 0 #1d4fa8, 0 10px 24px rgba(0, 0, 0, .4); color: #fff; }
+.btn-juego small { font-size: .7rem; opacity: .7; }
+
+.briefing { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 16px; background: radial-gradient(circle at 50% 30%, rgba(80, 120, 255, .35), rgba(10, 15, 50, .9)); }
+.tarjeta { max-width: 640px; padding: 30px; background: linear-gradient(160deg, #2a3fa0, #16205a); border: 4px solid var(--amarillo); border-radius: 18px; box-shadow: 0 0 0 6px #0c1440, 0 30px 60px rgba(0, 0, 0, .5); text-align: center; animation: entrarT .7s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes entrarT { from { transform: scale(.6) rotate(-4deg); opacity: 0; } }
+.tarjeta small { font: 700 .75rem var(--sans); letter-spacing: .3em; color: var(--amarillo); text-transform: uppercase; }
+.tarjeta h1 { font: 400 clamp(1.6rem, 5vw, 2.6rem)/1.1 var(--juego); color: #fff; margin: 10px 0; text-shadow: 0 4px 0 #0c1440; }
+.tarjeta p { font: 500 1rem/1.5 var(--sans); color: #dfe6ff; }
+.lista-brief { text-align: left; font: 600 .95rem/2 var(--sans); color: #fff; padding-left: 10px; list-style: none; }
+.controles { font-size: .8rem !important; opacity: .75; }
+.btn-saltar { position: fixed; left: 50%; bottom: 60px; transform: translateX(-50%) skew(-6deg); z-index: 15; animation: botar 1s ease-in-out infinite; }
+@keyframes botar { 50% { transform: translateX(-50%) skew(-6deg) translateY(-8px); } }
+
+.hud-misiones { position: fixed; right: 14px; top: 64px; z-index: 12; width: 280px; font-family: var(--sans); }
+.reto { background: rgba(15, 25, 80, .82); border-left: 5px solid var(--amarillo); margin-bottom: 6px; padding: 8px 12px; border-radius: 4px 10px 10px 4px; color: #fff; transform: skew(-4deg); }
+.reto b { font: 400 1rem var(--juego); letter-spacing: .03em; display: flex; justify-content: space-between; }
+.reto .barra { height: 8px; background: rgba(255, 255, 255, .2); border-radius: 4px; margin-top: 5px; overflow: hidden; }
+.reto .barra i { display: block; height: 100%; background: linear-gradient(90deg, #ffd23f, #ff8fb1); transition: width .5s; }
+.reto.hecho { border-left-color: #6dff8f; background: rgba(20, 90, 60, .85); }
+.reto.bloqueado { opacity: .55; }
+@media (max-width: 700px) { .hud-misiones { transform: scale(.72); transform-origin: right top; top: 56px; } }
+.minimapa3 { position: fixed; right: 14px; bottom: 14px; z-index: 12; width: 200px; height: 150px; border: 3px solid #fff; border-radius: 10px; background: #2a6b3a; box-shadow: 0 8px 20px rgba(0, 0, 0, .4); }
+@media (pointer: coarse) { .minimapa3 { width: 130px; height: 98px; } }
+
+.recompensa-pop { position: fixed; left: 50%; top: 30%; z-index: 60; transform: translate(-50%, -50%); text-align: center; pointer-events: none; animation: popR 3.2s forwards; }
+.recompensa-pop .insignia { width: 120px; height: 120px; margin: 0 auto; display: grid; place-items: center; font-size: 60px; border-radius: 20px; transform: rotate(45deg);
+  background: linear-gradient(135deg, #b34dff, #5b2bd6); border: 4px solid #ffd23f; box-shadow: 0 0 40px #b34dff; }
+.recompensa-pop .insignia span { transform: rotate(-45deg); }
+.recompensa-pop h3 { font: 400 1.8rem var(--juego); color: #ffd23f; margin: 24px 0 4px; text-shadow: 0 3px 0 #000; }
+.recompensa-pop p { font: 700 1rem var(--sans); color: #fff; text-shadow: 0 2px 4px #000; margin: 0; }
+@keyframes popR { 0% { transform: translate(-50%, -50%) scale(0); } 12% { transform: translate(-50%, -50%) scale(1.15); } 20%, 85% { transform: translate(-50%, -50%) scale(1); opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -60%) scale(1); } }
+
+.modal.juego { background: linear-gradient(160deg, #2a3fa0, #16205a); border: 4px solid var(--amarillo); }
+.modal.juego .modal-titulo { font: 400 1.9rem var(--juego); color: #fff; text-shadow: 0 3px 0 #0c1440; }
+.modal.juego .modal-cuerpo { font-family: var(--sans); font-size: 1.02rem; }
+.opciones { display: grid; gap: 10px; margin-top: 14px; }
+.opcion { padding: 12px 16px; border-radius: 10px; border: 2px solid rgba(255, 255, 255, .4); background: rgba(255, 255, 255, .08); color: #fff; font: 700 1rem var(--sans); text-align: left; transition: transform .15s, background .2s; }
+.opcion:hover { transform: translateX(6px); background: rgba(255, 210, 63, .2); }
+.opcion.bien { background: #2fbf71; border-color: #b6ffd2; }
+.opcion.mal { background: #e04f6f; border-color: #ffc2cf; animation: sacudir .4s; }
+@keyframes sacudir { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+.carta-mision { background: #fffaf0; color: #3a2410; padding: 22px; border-radius: 10px; font: 400 1.25rem/1.6 var(--serif); box-shadow: inset 0 0 30px rgba(120, 80, 30, .2); }
+
+/* Victoria */
+.victoria { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle, #3b5bff, #120a4a 70%); }
+#fuegos { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rayos { position: absolute; left: 50%; top: 50%; width: 220vmax; height: 220vmax; margin: -110vmax 0 0 -110vmax; animation: rotarR 20s linear infinite;
+  background: repeating-conic-gradient(rgba(255, 210, 63, .18) 0 8deg, transparent 8deg 20deg); }
+@keyframes rotarR { to { transform: rotate(360deg); } }
+.victoria-texto { position: relative; text-align: center; padding: 16px; }
+.victoria .numero { font: 400 clamp(5rem, 18vw, 11rem)/1 var(--juego); color: #ffd23f; text-shadow: 0 8px 0 #b86f00, 0 0 60px rgba(255, 210, 63, .7); animation: golpe 1s cubic-bezier(.2, 1.6, .4, 1) both; }
+.victoria h1 { font: 400 clamp(2.2rem, 7vw, 4.5rem)/1 var(--juego); color: #fff; margin: 0; text-shadow: 0 6px 0 #1b1b3a; animation: golpe 1s .35s cubic-bezier(.2, 1.6, .4, 1) both; }
+.victoria h2 { font: 400 clamp(1.3rem, 3.6vw, 2.2rem) var(--juego); color: #ff8fb1; margin: 10px 0; animation: golpe 1s .6s both; }
+.victoria p { font: 600 1.1rem var(--sans); color: #fff; animation: golpe 1s .8s both; }
+@keyframes golpe { from { transform: scale(3); opacity: 0; } }
+.estadisticas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 18px 0; animation: golpe 1s 1s both; }
+.estadisticas div { background: rgba(0, 0, 0, .3); border: 2px solid #ffd23f; border-radius: 12px; padding: 10px 16px; font: 700 .9rem var(--sans); color: #fff; }
+.estadisticas b { display: block; font: 400 1.6rem var(--juego); color: #ffd23f; }
+.botones-final { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; animation: golpe 1s 1.2s both; }

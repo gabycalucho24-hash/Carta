@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Sala VIII · El cuarto secreto</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤</text></svg>">
+  <link rel="stylesheet" href="../../recursos/css/base.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <canvas id="cielo"></canvas>
+  <div id="fotosPared" class="fotos-pared"></div>
+
+  <!-- Si aún no está desbloqueado -->
+  <section id="bloqueado" class="bloqueado oculto">
+    <div class="candado">🔒</div>
+    <h1>Hay algo que todavía no te he contado...</h1>
+    <p>Esta puerta solo se abre cuando hayas visitado y completado todas las salas del museo.</p>
+    <p class="progreso-secreto" id="progresoSecreto"></p>
+    <a class="btn lleno" href="../../index.html?desde=8">← Volver al pasillo</a>
+  </section>
+
+  <!-- El cuarto -->
+  <section id="cuarto" class="cuarto oculto">
+    <div class="sobre" id="sobre" role="button" tabindex="0">
+      <div class="sobre-cuerpo"></div>
+      <div class="sobre-solapa"></div>
+      <div class="lacre">❤</div>
+      <p class="sobre-texto">Ábrelo cuando estés listo</p>
+    </div>
+
+    <article class="carta oculto" id="carta">
+      <header>
+        <small>El cuarto secreto</small>
+        <h2 id="encabezado"></h2>
+        <span class="aviso-editada oculto" id="avisoEditada">versión editada en este dispositivo</span>
+      </header>
+      <div class="texto-carta" id="textoCarta"></div>
+      <footer class="final-carta oculto" id="finalCarta">
+        <p class="frase-final" id="fraseFinal"></p>
+        <p class="gracias" id="gracias"></p>
+        <div class="corazon-final">❤</div>
+      </footer>
+    </article>
+
+    <div class="controles-carta oculto" id="controles">
+      <button class="btn" id="btnVoz">▶ Escuchar mi voz</button>
+      <button class="btn" id="btnTodo">⏩ Mostrar todo</button>
+      <button class="btn" id="btnEditar">✎ Editar carta</button>
+    </div>
+  </section>
+
+  <audio id="voz" preload="auto"></audio>
+  <script src="../../recursos/js/progreso.js"></script>
+  <script src="../../recursos/js/comun.js"></script>
+  <script src="contenido.js"></script>
+  <script src="sala.js"></script>
+</body>
+</html>

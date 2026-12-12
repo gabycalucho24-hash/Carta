@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Sala VI · Nuestro futuro</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤</text></svg>">
+  <link rel="stylesheet" href="../../recursos/css/base.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <div id="apartamento">
+    <div class="pared"></div>
+    <div class="moldura"></div>
+    <div class="ventanal">
+      <canvas id="ciudad" width="620" height="450"></canvas>
+      <div class="marco-v"></div>
+      <div class="visillo v1"></div><div class="visillo v2"></div>
+    </div>
+    <div class="suelo"><div class="alfombra"></div></div>
+
+    <!-- Tablero de sueños -->
+    <div class="corcho obj" data-obj="suenos" title="Lista de sueños">
+      <h4>Lista de sueños</h4>
+      <div class="notita n1">viajar ✈</div><div class="notita n2">casa 🏡</div><div class="notita n3">perrito 🐶</div><div class="notita n4">+ ✨</div>
+    </div>
+
+    <!-- Foto del futuro -->
+    <div class="repisa"></div>
+    <figure class="foto-futuro obj" data-obj="foto"><div class="marco-ff" id="fotoFuturo"></div><figcaption>Nosotros, algún día</figcaption></figure>
+    <div class="planta">🪴</div>
+
+    <!-- Calendario -->
+    <div class="calendario obj" data-obj="calendario">
+      <div class="anillas"></div>
+      <div class="cal-mes" id="calMes"></div>
+      <div class="cal-dia" id="calDia"></div>
+      <div class="cal-pie">sueños</div>
+    </div>
+
+    <!-- Lámpara de pie -->
+    <div class="lampara-pie"><i></i></div>
+
+    <!-- Mesa para dos -->
+    <div class="mesa-dos obj" data-obj="mesa">
+      <div class="silla s1"></div><div class="silla s2"></div>
+      <div class="mantel"></div>
+      <div class="sobre-mesa"><span>🍷</span><span class="velita">🕯️</span><span>🍝</span><span class="velita">🕯️</span><span>🍷</span></div>
+    </div>
+
+    <!-- Maleta -->
+    <div class="maleta obj" data-obj="maleta"><div class="asa"></div><div class="cuerpo-maleta"><span>✈</span><span>❤</span><span>🌍</span></div><div class="ruedas"></div></div>
+
+    <!-- Mueble con álbum y llave -->
+    <div class="consola">
+      <div class="album obj" data-obj="album"><span>Álbum de<br>lugares</span></div>
+      <div class="llave obj" data-obj="llave">🔑</div>
+      <div class="tabla-consola"></div><div class="pata-c p1"></div><div class="pata-c p2"></div>
+    </div>
+
+    <div class="indicador" id="indicador"></div>
+  </div>
+
+  <script src="../../recursos/js/progreso.js"></script>
+  <script src="../../recursos/js/comun.js"></script>
+  <script src="contenido.js"></script>
+  <script src="sala.js"></script>
+</body>
+</html>

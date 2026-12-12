@@ -1,0 +1,177 @@
+/* =========================================================
+   ENTRADA MISTERIOSA + PASILLO 3D
+   ========================================================= */
+
+/* ---------- Entrada ---------- */
+#entrada {
+  position: fixed; inset: 0; z-index: 80; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 50% 70%, #2b0f22 0%, #12060f 45%, #050206 100%);
+  transition: opacity 1.4s ease;
+}
+#entrada.saliendo { opacity: 0; pointer-events: none; }
+#polvo { position: absolute; inset: 0; width: 100%; height: 100%; }
+.niebla {
+  position: absolute; left: -50%; right: -50%; bottom: -10%; height: 55%; pointer-events: none; opacity: .55;
+  background: radial-gradient(ellipse at center, rgba(180, 120, 170, .35), transparent 60%);
+  filter: blur(30px); animation: niebla 18s ease-in-out infinite alternate;
+}
+.niebla.n2 { bottom: -20%; animation-duration: 25s; animation-direction: alternate-reverse; opacity: .35; }
+@keyframes niebla { from { transform: translateX(-12%) scale(1); } to { transform: translateX(12%) scale(1.15); } }
+
+.entrada-texto { position: relative; text-align: center; margin-bottom: 3vh; z-index: 2; }
+.entrada-texto small { font: 600 .72rem var(--sans); letter-spacing: .45em; text-transform: uppercase; color: var(--oro); opacity: .8; }
+.entrada-texto h1 {
+  margin: .15em 0 .1em; font: 400 clamp(2.6rem, 8vw, 5.4rem) var(--script); color: #fff4e6;
+  text-shadow: 0 0 24px rgba(255, 170, 200, .55), 0 0 60px rgba(232, 194, 122, .25); animation: titilar 5s ease-in-out infinite;
+}
+.entrada-texto p { margin: 0; font-style: italic; font-size: clamp(1rem, 2.4vw, 1.35rem); color: #e9cfe0; opacity: .85; }
+@keyframes titilar { 50% { text-shadow: 0 0 34px rgba(255, 170, 200, .8), 0 0 80px rgba(232, 194, 122, .35); } }
+
+.portal { position: relative; width: min(300px, 62vw); aspect-ratio: 300 / 430; cursor: pointer; z-index: 2; perspective: 900px; outline: none; }
+.portal-luz {
+  position: absolute; inset: 8% 8% 4%; border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+  background: radial-gradient(ellipse at 50% 60%, #fff6d8 0%, #ffd27a 25%, #ff8fb1 55%, transparent 80%);
+  opacity: .0; transition: opacity 1.2s ease, transform 2.4s ease;
+}
+.portal-arco {
+  position: absolute; inset: 0; border-radius: 50% 50% 4px 4px / 32% 32% 4px 4px; padding: 7%;
+  background: linear-gradient(160deg, #3b2a22, #1b110d); box-shadow: 0 0 0 3px #6d5137, 0 0 0 8px #24170f, 0 0 60px rgba(255, 150, 190, .25), inset 0 0 30px #000;
+  display: flex; transform-style: preserve-3d; animation: latido 3.2s ease-in-out infinite;
+}
+@keyframes latido { 50% { box-shadow: 0 0 0 3px #8a6a46, 0 0 0 8px #24170f, 0 0 90px rgba(255, 150, 190, .45), inset 0 0 30px #000; } }
+.hoja {
+  position: relative; flex: 1; height: 100%; background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .18) 0 2px, transparent 2px 22px),
+    linear-gradient(180deg, #5a3a26, #3a2316 60%, #2a190f);
+  transition: transform 1.8s cubic-bezier(.6, .05, .3, 1); box-shadow: inset 0 0 18px rgba(0, 0, 0, .7);
+}
+.hoja.izquierda { border-radius: 100% 0 0 0 / 38% 0 0 0; transform-origin: 0 50%; border-right: 1px solid #170c06; }
+.hoja.derecha { border-radius: 0 100% 0 0 / 0 38% 0 0; transform-origin: 100% 50%; border-left: 1px solid #170c06; }
+.hoja i { position: absolute; left: 16%; right: 16%; border: 2px solid rgba(232, 194, 122, .35); border-radius: 6px; box-shadow: inset 0 0 10px rgba(0, 0, 0, .6); }
+.hoja i:first-child { top: 22%; height: 30%; border-radius: 60% 60% 6px 6px / 30% 30% 6px 6px; }
+.hoja i:nth-child(2) { top: 58%; height: 32%; }
+.aldaba { position: absolute; top: 52%; width: 16px; height: 16px; border-radius: 50%; border: 3px solid var(--oro); box-shadow: 0 0 8px rgba(232, 194, 122, .7); }
+.izquierda .aldaba { right: 10%; } .derecha .aldaba { left: 10%; }
+.cerradura {
+  position: absolute; left: 50%; top: 47%; transform: translate(-50%, -50%); font-size: 1.6rem; color: #ff6f9c;
+  text-shadow: 0 0 12px #ff6f9c, 0 0 30px #ff9ec0; animation: pulso 1.6s ease-in-out infinite; transition: opacity .6s;
+}
+@keyframes pulso { 50% { transform: translate(-50%, -50%) scale(1.25); } }
+.escalon { position: absolute; left: -12%; right: -12%; bottom: -5%; height: 6%; background: linear-gradient(#3a2a24, #160d0a); border-radius: 4px; box-shadow: 0 10px 40px rgba(0, 0, 0, .8); }
+.portal:hover .portal-arco { box-shadow: 0 0 0 3px #b48b55, 0 0 0 8px #24170f, 0 0 120px rgba(255, 150, 190, .6), inset 0 0 30px #000; }
+.entrada-indicacion { position: relative; z-index: 2; margin-top: 4vh; font: 600 .8rem var(--sans); letter-spacing: .35em; text-transform: uppercase; color: var(--oro-claro); animation: respirar 2.4s ease-in-out infinite; }
+@keyframes respirar { 50% { opacity: .35; } }
+
+.portal.abierto .hoja.izquierda { transform: rotateY(-105deg); }
+.portal.abierto .hoja.derecha { transform: rotateY(105deg); }
+.portal.abierto .portal-luz { opacity: 1; transform: scale(9); }
+.portal.abierto .cerradura { opacity: 0; }
+
+/* ---------- Pasillo 3D ---------- */
+.pasillo .suelo {
+  background:
+    conic-gradient(from 45deg, #2a0f1c 0 25%, #e9dccb 0 50%, #2a0f1c 0 75%, #e9dccb 0) 0 0 / 160px 160px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .1);
+}
+.pasillo .alfombra {
+  background:
+    linear-gradient(90deg, #c9963f 0 8px, #5d0f24 8px 14px, transparent 14px calc(100% - 14px), #5d0f24 calc(100% - 14px) calc(100% - 8px), #c9963f calc(100% - 8px)),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .03) 0 3px, transparent 3px 9px),
+    #8c1734;
+}
+.pasillo .pared {
+  background:
+    linear-gradient(180deg, transparent 0 62%, #b8873e 62% 63%, #3a1d12 63% 64%, transparent 64%),
+    linear-gradient(180deg, transparent 0 64%, #4a2a1b 64%),
+    radial-gradient(circle at 50% 50%, rgba(255, 210, 170, .08) 0 18px, transparent 19px) 0 0 / 90px 90px,
+    radial-gradient(circle at 0 0, rgba(255, 210, 170, .06) 0 10px, transparent 11px) 0 0 / 90px 90px,
+    linear-gradient(180deg, #4b1630, #35101f);
+}
+.pasillo .zocalo-tablas { background: repeating-linear-gradient(90deg, rgba(0, 0, 0, .25) 0 2px, transparent 2px 120px); }
+.pasillo .techo { background: radial-gradient(ellipse at 50% 50%, #2b1220, #12060c); }
+.pasillo .lampara { border-radius: 50%; background: radial-gradient(circle, #fff7dc 0 10%, rgba(255, 214, 140, .85) 18%, rgba(255, 180, 120, .25) 40%, transparent 68%); }
+.pasillo .reflejo { border-radius: 50%; background: radial-gradient(ellipse, rgba(255, 210, 150, .38), transparent 70%); pointer-events: none; }
+.pasillo .aplique { border-radius: 50%; background: radial-gradient(circle, #fff2c8 0 12%, rgba(255, 196, 120, .55) 30%, transparent 70%); pointer-events: none; }
+.pasillo .fondo-final {
+  background: radial-gradient(ellipse at 50% 40%, #241038, #0b0414 70%);
+  overflow: hidden;
+}
+.pasillo .fondo-final::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: radial-gradient(1.5px 1.5px at 20% 30%, #fff, transparent), radial-gradient(1px 1px at 70% 20%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 40% 70%, #ffe7b0, transparent), radial-gradient(1px 1px at 85% 60%, #fff, transparent),
+    radial-gradient(1px 1px at 10% 80%, #fff, transparent), radial-gradient(2px 2px at 55% 45%, #ffd6e6, transparent);
+  background-size: 180px 180px; opacity: .8;
+}
+.pasillo .pared-entrada { background: linear-gradient(180deg, #3a1124, #1d0812); }
+.pasillo .puerta-entrada-int {
+  border-radius: 50% 50% 0 0 / 22% 22% 0 0; border: 10px solid #5b3d22;
+  background: repeating-linear-gradient(90deg, rgba(0, 0, 0, .2) 0 3px, transparent 3px 28px), linear-gradient(#4a2e1c, #2a170d);
+  display: grid; place-items: center; font: 600 15px var(--sans); letter-spacing: .3em; color: var(--oro);
+}
+
+/* Puertas de las salas */
+.puerta3d { cursor: pointer; }
+.puerta3d .marco {
+  border-radius: 90px 90px 6px 6px / 70px 70px 6px 6px;
+  background: linear-gradient(90deg, #6b4a26, #d1a35a 20%, #8a6230 50%, #d1a35a 80%, #6b4a26);
+  box-shadow: 0 0 0 4px #2a170b, 0 0 40px rgba(0, 0, 0, .6);
+}
+.puerta3d .hueco { border-radius: 80px 80px 2px 2px / 62px 62px 2px 2px; background: radial-gradient(ellipse at 50% 60%, #fff4d6, var(--color, #ffcf80) 35%, #3b1020 90%); }
+.puerta3d .hoja3d {
+  border-radius: 80px 80px 2px 2px / 62px 62px 2px 2px; transform-origin: 0 50%;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .16) 0 2px, transparent 2px 19px),
+    linear-gradient(180deg, #6a4128, #3d2315);
+  box-shadow: inset 0 0 22px rgba(0, 0, 0, .65);
+  transition: transform 1.1s cubic-bezier(.5, 0, .3, 1), box-shadow .3s, filter .3s;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 46px; text-align: center;
+}
+.puerta3d .hoja3d .icono { font-size: 34px; filter: drop-shadow(0 0 8px var(--color)); }
+.puerta3d .placa {
+  margin-top: 10px; width: 138px; padding: 8px 6px; border-radius: 6px; background: linear-gradient(#f5dba0, #b8873e); color: #3a1220;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .6);
+}
+.puerta3d .placa b { display: block; font: 800 10px var(--sans); letter-spacing: .3em; }
+.puerta3d .placa span { display: block; font: 600 17px/1.05 var(--serif); margin-top: 3px; }
+.puerta3d .pomo { position: absolute; right: 16px; top: 165px; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff2c4, #c9963f 60%, #6b4a26); }
+.puerta3d .visto { margin-top: 12px; font: 700 10px var(--sans); letter-spacing: .15em; color: #ffd6e0; text-shadow: 0 0 6px #ff6f9c; }
+.puerta3d:hover .hoja3d { box-shadow: inset 0 0 22px rgba(0, 0, 0, .4), 0 0 50px var(--color); filter: brightness(1.25); }
+.puerta3d.abierta .hoja3d { transform: rotateY(-95deg); }
+.puerta3d .alfombrilla { border-radius: 8px; background: radial-gradient(ellipse, var(--color), transparent 70%); opacity: .35; pointer-events: none; }
+
+/* Cuadros del pasillo */
+.cuadro3d { padding: 14px; background: linear-gradient(135deg, #8a6230, #f1cf8a 30%, #9a7036 55%, #e6bd73 80%, #6b4a26); box-shadow: 0 10px 30px rgba(0, 0, 0, .7); }
+.cuadro3d img { width: 100%; height: 100%; object-fit: cover; display: block; box-shadow: inset 0 0 0 4px #2a1a0c; }
+.cuadro3d figcaption { position: absolute; left: 50%; bottom: -46px; transform: translateX(-50%); white-space: nowrap; background: #e9d6b0; color: #3a1d12; font: 600 13px var(--sans); padding: 5px 12px; border-radius: 3px; }
+.foco-cuadro { border-radius: 50%; background: radial-gradient(ellipse at 50% 0%, rgba(255, 230, 180, .35), transparent 70%); pointer-events: none; }
+
+/* Puerta secreta */
+.puerta-secreta .hoja3d { transform-origin: 0 50%; background: repeating-linear-gradient(90deg, rgba(0, 0, 0, .3) 0 2px, transparent 2px 22px), linear-gradient(#1b0f22, #0c0510); }
+.puerta-secreta .marco { background: linear-gradient(90deg, #3a2a10, #8f6b2a 30%, #3a2a10 50%, #8f6b2a 70%, #3a2a10); }
+.puerta-secreta .inscripcion { font: italic 400 23px/1.2 var(--serif); color: #e8c27a; text-align: center; text-shadow: 0 0 12px rgba(232, 194, 122, .6); }
+.puerta-secreta .candado { font-size: 42px; margin-top: 30px; filter: drop-shadow(0 0 8px #000); }
+.puerta-secreta .contador { font: 700 13px var(--sans); color: #ffe7b0; letter-spacing: .2em; margin-top: 8px; }
+.puerta-secreta.desbloqueada .hoja3d { background: repeating-linear-gradient(90deg, rgba(0, 0, 0, .25) 0 2px, transparent 2px 22px), linear-gradient(#5b3a14, #2a170b); box-shadow: 0 0 60px #ffd27a, inset 0 0 30px rgba(0, 0, 0, .5); animation: brilloSecreto 2s ease-in-out infinite; }
+@keyframes brilloSecreto { 50% { box-shadow: 0 0 110px #ffd27a, inset 0 0 30px rgba(0, 0, 0, .5); } }
+
+/* ---------- HUD ---------- */
+#hud { position: fixed; inset: 0; z-index: 40; pointer-events: none; }
+#hud > * { pointer-events: auto; }
+.hud-titulo { position: fixed; left: 16px; top: 14px; font: 400 1.9rem/1 var(--script); color: #fff1df; text-shadow: 0 0 14px rgba(255, 150, 190, .6); pointer-events: none !important; }
+.hud-titulo span { display: block; font: 600 .62rem var(--sans); letter-spacing: .35em; text-transform: uppercase; color: var(--oro); }
+.hud-progreso { margin-top: 8px; font-size: 1rem; letter-spacing: 3px; }
+.hud-progreso small { display: block; font: 600 .6rem var(--sans); letter-spacing: .15em; color: #f3dcc3; margin-top: 4px; }
+.hud-musica { position: fixed; right: 14px; top: 14px; }
+.etiqueta-puerta {
+  position: fixed; left: 50%; top: 18px; transform: translateX(-50%); padding: 8px 18px; border-radius: 999px; pointer-events: none !important;
+  background: rgba(10, 4, 12, .7); border: 1px solid rgba(232, 194, 122, .6); color: var(--oro-claro); font: 600 .9rem var(--sans);
+  opacity: 0; transition: opacity .25s;
+}
+.etiqueta-puerta.visible { opacity: 1; }
+.minimapa { position: fixed; right: 14px; bottom: 14px; width: 92px; height: 250px; background: rgba(10, 4, 12, .55); border: 1px solid rgba(232, 194, 122, .4); border-radius: 12px; pointer-events: none !important; }
+@media (pointer: coarse) { .minimapa { width: 66px; height: 180px; } }
+#petalos { position: fixed; inset: 0; z-index: 30; pointer-events: none; width: 100%; height: 100%; }
+#destello { position: fixed; inset: 0; z-index: 90; background: #fff3dc; opacity: 0; pointer-events: none; transition: opacity .9s ease; }
+#destello.visible { opacity: 1; }
+.vista3d.pasillo::after { content: ''; position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, .55)); }

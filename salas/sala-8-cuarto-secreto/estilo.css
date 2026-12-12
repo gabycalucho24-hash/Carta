@@ -1,0 +1,63 @@
+/* SALA 8 · EL CUARTO SECRETO */
+body { background: #030208; }
+#cielo { position: fixed; inset: 0; width: 100%; height: 100%; }
+.fotos-pared { position: fixed; inset: 0; pointer-events: none; }
+.foto-estrella { position: absolute; width: 150px; padding: 8px 8px 26px; background: #f8f0e0; box-shadow: 0 0 30px rgba(255, 210, 122, .35), 0 20px 40px rgba(0, 0, 0, .7);
+  opacity: 0; animation: aparecerFoto 2s forwards, mecer 8s ease-in-out infinite; pointer-events: auto; cursor: zoom-in; }
+.foto-estrella img { display: block; width: 100%; height: 110px; object-fit: cover; filter: sepia(.25) brightness(.9); }
+@keyframes aparecerFoto { to { opacity: .85; } }
+@keyframes mecer { 0%, 100% { transform: rotate(var(--r)) translateY(0); } 50% { transform: rotate(calc(var(--r) * -1)) translateY(-14px); } }
+@media (max-width: 900px) { .foto-estrella { width: 90px; padding: 5px 5px 14px; } .foto-estrella img { height: 66px; } }
+
+.bloqueado { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; }
+.bloqueado .candado { font-size: 80px; filter: drop-shadow(0 0 20px #e8c27a); animation: flotarC 3s ease-in-out infinite; }
+@keyframes flotarC { 50% { transform: translateY(-12px); } }
+.bloqueado h1 { font: italic 400 clamp(1.8rem, 5vw, 3rem) var(--serif); color: var(--oro-claro); text-shadow: 0 0 20px rgba(232, 194, 122, .5); }
+.bloqueado p { font-size: 1.2rem; color: #d9c8e0; max-width: 520px; }
+.progreso-secreto { font: 600 1rem var(--sans) !important; letter-spacing: .1em; }
+
+.cuarto { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 70px 14px 16px; }
+
+/* Sobre */
+.sobre { position: relative; width: min(380px, 80vw); aspect-ratio: 380 / 250; cursor: pointer; perspective: 800px; animation: llegar 2.5s ease both; }
+@keyframes llegar { from { opacity: 0; transform: translateY(40px) scale(.9); } }
+.sobre-cuerpo { position: absolute; inset: 0; border-radius: 8px; background: linear-gradient(135deg, #f6ead2, #e2cfa8); box-shadow: 0 0 60px rgba(255, 210, 122, .35), 0 30px 60px rgba(0, 0, 0, .7); }
+.sobre-cuerpo::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to top right, transparent 49.5%, rgba(160, 120, 70, .4) 50%, transparent 50.5%), linear-gradient(to top left, transparent 49.5%, rgba(160, 120, 70, .4) 50%, transparent 50.5%); }
+.sobre-solapa { position: absolute; left: 0; right: 0; top: 0; height: 60%; background: linear-gradient(#efdfbf, #dcc69a); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform 1.2s ease; z-index: 2; }
+.lacre { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); z-index: 3; width: 64px; height: 64px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #e2557d, #8a1a3a); color: #ffd6e0; display: grid; place-items: center; font-size: 26px; box-shadow: 0 4px 10px rgba(0, 0, 0, .5); transition: opacity .6s; animation: latidoL 1.8s ease-in-out infinite; }
+@keyframes latidoL { 50% { transform: translate(-50%, -50%) scale(1.1); } }
+.sobre-texto { position: absolute; left: 0; right: 0; bottom: -60px; text-align: center; font: italic 1.3rem var(--serif); color: var(--oro-claro); animation: respirarS 2.5s infinite; }
+@keyframes respirarS { 50% { opacity: .4; } }
+.sobre.abierto .sobre-solapa { transform: rotateX(180deg); }
+.sobre.abierto .lacre { opacity: 0; }
+.sobre.abierto { animation: irse 1.4s 1s ease forwards; }
+@keyframes irse { to { opacity: 0; transform: translateY(60px) scale(.8); } }
+
+/* Carta */
+.carta { width: min(760px, 100%); max-height: calc(100vh - 150px); overflow-y: auto; padding: clamp(24px, 5vw, 56px); border-radius: 6px; color: #3a2416; user-select: text;
+  background: radial-gradient(ellipse at top, #fffaf0, #f3e4c6 80%), #f3e4c6; box-shadow: 0 0 80px rgba(255, 210, 122, .35), 0 40px 80px rgba(0, 0, 0, .8), inset 0 0 60px rgba(160, 120, 70, .25);
+  animation: subirCarta 1.6s cubic-bezier(.2, .9, .3, 1) both; scroll-behavior: smooth; }
+.carta::-webkit-scrollbar { width: 8px; } .carta::-webkit-scrollbar-thumb { background: rgba(160, 120, 70, .4); border-radius: 4px; }
+@keyframes subirCarta { from { opacity: 0; transform: translateY(80px) scale(.95); } }
+.carta header { text-align: center; margin-bottom: 20px; border-bottom: 1px solid rgba(160, 120, 70, .4); padding-bottom: 14px; }
+.carta header small { font: 700 .7rem var(--sans); letter-spacing: .4em; color: #a87a3a; text-transform: uppercase; }
+.carta h2 { margin: 6px 0 0; font: 400 clamp(2rem, 5vw, 3rem) var(--script); color: #8a1a3a; }
+.aviso-editada { display: inline-block; margin-top: 4px; font: 600 .7rem var(--sans); color: #a87a3a; }
+.texto-carta { font: 400 clamp(1.15rem, 2.4vw, 1.38rem)/1.75 var(--serif); }
+.texto-carta p { margin: 0 0 1.1em; text-indent: 1.5em; }
+.texto-carta p:first-child { text-indent: 0; font-style: italic; }
+.palabra { opacity: 0; filter: blur(4px); transition: opacity .6s, filter .6s; }
+.palabra.vista { opacity: 1; filter: none; }
+.final-carta { text-align: center; margin-top: 30px; padding-top: 24px; border-top: 1px solid rgba(160, 120, 70, .4); }
+.frase-final { font: 400 clamp(1.9rem, 5vw, 3rem)/1.2 var(--script); color: #8a1a3a; margin: 0; animation: brilloFinal 2s ease both; }
+.gracias { font: italic 1.25rem/1.5 var(--serif); color: #5a3a26; animation: brilloFinal 2s 1.6s ease both; }
+.corazon-final { font-size: 2.4rem; color: #c2375f; animation: brilloFinal 1.5s 3s both, latidoF 1.4s 4.5s infinite; }
+@keyframes brilloFinal { from { opacity: 0; letter-spacing: .08em; filter: blur(6px); } }
+@keyframes latidoF { 50% { transform: scale(1.2); } }
+.controles-carta { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 14px; }
+.controles-carta .btn { background: rgba(20, 10, 20, .6); }
+.controles-carta .btn.activo { background: var(--oro); color: #2a1220; }
+
+.editor textarea { width: 100%; min-height: 50vh; padding: 16px; border-radius: 10px; border: 1px solid rgba(232, 194, 122, .5); background: #fffaf0; color: #3a2416; font: 1.1rem/1.6 var(--serif); resize: vertical; }
+.editor .fila { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 12px; }
+.editor p { font-size: .95rem !important; opacity: .8; }

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Sala V · Si pudiera guardar tu voz</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤</text></svg>">
+  <link rel="stylesheet" href="../../recursos/css/base.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <div id="cuarto">
+    <div class="pared"></div>
+    <div class="ventana"><canvas id="lluvia" width="300" height="380"></canvas><div class="luna"></div></div>
+    <div class="cortina c1"></div><div class="cortina c2"></div>
+    <div class="lampara"><div class="pantalla-lampara"></div><div class="pie"></div><div class="halo"></div></div>
+    <div class="suelo"></div>
+
+    <h1 class="titulo-cuarto">Si pudiera guardar tu voz…</h1>
+    <p class="subtitulo-cuarto">elige un casete y escúchame</p>
+
+    <div class="radio">
+      <div class="altavoz izq"></div><div class="altavoz der"></div>
+      <div class="pantalla-radio"><canvas id="ondas" width="560" height="220"></canvas><div class="sintonia" id="sintonia">— elige un casete —</div></div>
+      <div class="controles-radio">
+        <button class="boton-radio" id="btnPlay" aria-label="Reproducir">▶</button>
+        <div class="progreso" id="barra"><i id="barraLlena"></i></div>
+        <span class="tiempo" id="tiempo">0:00 / 0:00</span>
+      </div>
+      <div class="marca">RADIO DE LOS RECUERDOS</div>
+    </div>
+
+    <div class="estante">
+      <h3>Mis grabaciones</h3>
+      <div id="casetes" class="casetes"></div>
+      <div class="tabla"></div>
+    </div>
+
+    <div class="tarjeta-desc" id="descripcion">
+      <small>Grabación</small>
+      <h4 id="descTitulo">Pulsa un casete</h4>
+      <p id="descTexto">Cada grabación guarda un pedacito de mí para ti.</p>
+    </div>
+
+    <div class="mesita"><div class="portarretrato" id="portarretrato"></div><div class="vela"><i></i></div></div>
+  </div>
+
+  <audio id="audio" preload="auto"></audio>
+  <script src="../../recursos/js/progreso.js"></script>
+  <script src="../../recursos/js/comun.js"></script>
+  <script src="contenido.js"></script>
+  <script src="sala.js"></script>
+</body>
+</html>

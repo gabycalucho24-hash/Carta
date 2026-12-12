@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>El Museo de Nuestro Amor</title>
+  <meta name="description" content="Un museo interactivo hecho con amor.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤</text></svg>">
+  <link rel="stylesheet" href="recursos/css/base.css">
+  <link rel="stylesheet" href="vestibulo/vestibulo.css">
+</head>
+<body>
+
+  <!-- ============ ENTRADA MISTERIOSA ============ -->
+  <section id="entrada">
+    <div class="niebla n1"></div><div class="niebla n2"></div>
+    <canvas id="polvo"></canvas>
+    <header class="entrada-texto">
+      <small>Exposición privada · Entrada única</small>
+      <h1 id="tituloMuseo">El Museo de Nuestro Amor</h1>
+      <p id="subtituloMuseo"></p>
+    </header>
+    <div class="portal" id="portal" role="button" tabindex="0" aria-label="Abrir la puerta">
+      <div class="portal-luz"></div>
+      <div class="portal-arco">
+        <div class="hoja izquierda"><i></i><i></i><span class="aldaba"></span></div>
+        <div class="hoja derecha"><i></i><i></i><span class="aldaba"></span></div>
+        <div class="cerradura">❤</div>
+      </div>
+      <div class="escalon"></div>
+    </div>
+    <p class="entrada-indicacion" id="textoPuerta">Toca la puerta para entrar</p>
+  </section>
+
+  <!-- ============ HUD DEL PASILLO ============ -->
+  <div id="hud" class="oculto">
+    <div class="hud-titulo">
+      <span>Museo de</span>Nuestro Amor
+      <div id="hudProgreso" class="hud-progreso"></div>
+    </div>
+    <button class="btn-musica hud-musica" id="btnMusica">🎵</button>
+    <div id="etiquetaPuerta" class="etiqueta-puerta"></div>
+    <svg id="minimapa" class="minimapa" viewBox="-60 -20 120 330"></svg>
+    <div class="ayuda-controles" id="ayuda" data-movil="Usa la cruceta para caminar · desliza el dedo para mirar · toca una puerta para entrar">⬆⬇⬅➡ caminar · arrastra el mouse para mirar · clic en una puerta para entrar</div>
+  </div>
+  <canvas id="petalos"></canvas>
+  <div id="destello"></div>
+
+  <script src="recursos/js/progreso.js"></script>
+  <script src="recursos/js/comun.js"></script>
+  <script src="recursos/js/motor3d.js"></script>
+  <script src="vestibulo/contenido.js"></script>
+  <script src="vestibulo/vestibulo.js"></script>
+</body>
+</html>

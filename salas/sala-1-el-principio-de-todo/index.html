@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Sala I · El principio de todo</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤</text></svg>">
+  <link rel="stylesheet" href="../../recursos/css/base.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <div id="habitacion">
+    <div class="capa fondo" data-prof="8">
+      <div class="pared"></div>
+      <div class="ventana-magica"><div class="luna"></div></div>
+      <canvas id="bokeh" width="1600" height="900"></canvas>
+    </div>
+    <svg class="capa guirnalda" data-prof="14" viewBox="0 0 1600 200" id="guirnalda"></svg>
+    <div class="capa suelo" data-prof="4"></div>
+
+    <div class="capa medio" data-prof="18">
+      <figure class="primera-foto interactivo" id="primeraFoto">
+        <div class="aura"></div>
+        <div class="marco-oro"><img id="imgPrimera" alt=""></div>
+        <figcaption><small id="fechaPrimera"></small><span id="tituloPrimera"></span></figcaption>
+      </figure>
+
+      <div class="libro interactivo" id="libro">
+        <div class="pagina izq"><h3>Cómo comenzó</h3><p>nuestra historia</p><span class="flor">❦</span></div>
+        <div class="pagina der"><p class="leer">Ábreme ✦</p></div>
+        <div class="atril"></div>
+      </div>
+
+      <div class="mesa">
+        <div class="objetos" id="objetos"></div>
+        <div class="tablero"></div><div class="pata p1"></div><div class="pata p2"></div>
+        <p class="pista">Toca los objetos…</p>
+      </div>
+    </div>
+
+    <div class="capa flotantes" data-prof="30" id="flotantes"></div>
+
+    <div class="linea-tiempo">
+      <h2>Fechas importantes <small id="contadorCapsulas"></small></h2>
+      <div class="carril"><div class="hilo"></div><div id="nodos" class="nodos"></div></div>
+    </div>
+  </div>
+
+  <script src="../../recursos/js/progreso.js"></script>
+  <script src="../../recursos/js/comun.js"></script>
+  <script src="contenido.js"></script>
+  <script src="sala.js"></script>
+</body>
+</html>
