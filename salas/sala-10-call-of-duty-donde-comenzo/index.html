@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Sala X · Donde comenzó nuestra historia</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎖️</text></svg>">
+  <link rel="stylesheet" href="../../recursos/css/base.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <canvas id="mapa"></canvas>
+
+  <!-- Menú principal -->
+  <section id="menu" class="pantalla activa">
+    <div class="menu-fondo"></div>
+    <div class="menu-caja">
+      <small>CAMPAÑA ESPECIAL · DONDE COMENZÓ NUESTRA HISTORIA</small>
+      <h1 id="nombreOp"></h1>
+      <nav class="menu-lista">
+        <button data-ir="lobby">▸ SALA DE ESPERA</button>
+        <button data-ir="misiones">▸ SELECCIÓN DE MISIONES</button>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Sala de espera -->
+  <section id="lobby" class="pantalla">
+    <div class="menu-fondo"></div>
+    <div class="lobby">
+      <h2 id="lobbyTitulo"></h2>
+      <p class="lobby-sub" id="lobbySub"></p>
+      <div class="lobby-cuerpo">
+        <div class="escuadra" id="escuadra"></div>
+        <div class="chat"><div class="chat-cab">CHAT DE LA PARTIDA</div><div class="chat-lineas" id="chat"></div></div>
+      </div>
+      <div class="lobby-pie"><button class="btn-op" id="btnListo">LISTO ✔</button><button class="btn-op sec" data-ir="menu">◂ VOLVER</button></div>
+    </div>
+  </section>
+
+  <!-- Selección de misiones -->
+  <section id="misiones" class="pantalla">
+    <div class="menu-fondo"></div>
+    <div class="misiones-caja">
+      <h2>SELECCIÓN DE MISIONES</h2>
+      <div id="listaMisiones" class="lista-misiones"></div>
+      <button class="btn-op sec" data-ir="menu">◂ VOLVER</button>
+    </div>
+  </section>
+
+  <!-- Briefing -->
+  <section id="briefing" class="pantalla">
+    <div class="menu-fondo"></div>
+    <div class="briefing-caja">
+      <small>INFORME DE MISIÓN · CLASIFICADO</small>
+      <h2 id="briefOp"></h2>
+      <p class="maquina" id="maquina"></p>
+      <ul class="objetivos-brief">
+        <li>Explora la ciudad de noche</li>
+        <li id="objFotos"></li>
+        <li id="objPlacas"></li>
+        <li>Llega al punto de extracción</li>
+      </ul>
+      <p class="controles-op">⬆⬇⬅➡ / WASD para moverte · clic en el mapa para avanzar · <b>V</b> visión nocturna</p>
+      <button class="btn-op" id="btnDesplegar">DESPLEGAR ▶</button>
+    </div>
+  </section>
+
+  <!-- HUD del mapa -->
+  <div id="hud" class="hud oculto">
+    <div class="objetivos" id="objetivos"></div>
+    <canvas id="minimapa" width="190" height="132"></canvas>
+    <div class="radio" id="radio"></div>
+    <button class="btn-vision" id="btnVision">🌙 VISIÓN NOCTURNA</button>
+  </div>
+
+  <!-- Final -->
+  <section id="final" class="pantalla">
+    <canvas id="bengalas"></canvas>
+    <div class="final-caja">
+      <small>MISIÓN CUMPLIDA</small>
+      <h2 id="finalMensaje"></h2>
+      <div class="foto-final" id="fotoFinal"></div>
+      <p class="frase-final" id="fraseFinal"></p>
+      <button class="btn-op" id="btnRepetir">↻ JUGAR DE NUEVO</button>
+    </div>
+  </section>
+
+  <script src="../../recursos/js/progreso.js"></script>
+  <script src="../../recursos/js/comun.js"></script>
+  <script src="contenido.js"></script>
+  <script src="sala.js"></script>
+</body>
+</html>

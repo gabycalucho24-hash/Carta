@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Sala XI · Nuestro combate favorito</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐉</text></svg>">
+  <link rel="stylesheet" href="../../recursos/css/base.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <canvas id="brasas"></canvas>
+
+  <section id="titulo" class="pantalla activa">
+    <div class="emblema"><div class="aro"></div><span>❤</span></div>
+    <h1 id="tituloTxt"></h1>
+    <p id="subTxt"></p>
+    <button class="btn-mk" id="btnEmpezar">PRESIONA PARA EMPEZAR</button>
+    <button class="amuleto" data-id="a1" style="left:8%;top:72%"></button>
+  </section>
+
+  <section id="seleccion" class="pantalla">
+    <h2 class="cabecera">ELIGE A TU LUCHADOR</h2>
+    <div class="versus">
+      <div class="slot" id="slotP1"></div>
+      <div class="vs-mk">VS</div>
+      <div class="slot" id="slotP2"></div>
+    </div>
+    <div class="acciones-sel">
+      <button class="btn-mk sec" id="btnCambiar">⇄ INTERCAMBIAR</button>
+      <label class="modo-mk"><input type="checkbox" id="dosJ"> 2 jugadores (mismo teclado)</label>
+      <button class="btn-mk" id="btnEscenario">ELEGIR ESCENARIO ▶</button>
+    </div>
+    <div class="leyenda-teclas">
+      P1: <kbd>A</kbd><kbd>D</kbd> mover · <kbd>W</kbd> saltar · <kbd>F</kbd> golpe · <kbd>G</kbd> defensa · <kbd>H</kbd> esquivar · <kbd>R</kbd> especial —
+      P2: <kbd>←</kbd><kbd>→</kbd> <kbd>↑</kbd> · <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> <kbd>I</kbd>
+    </div>
+    <button class="amuleto" data-id="a2" style="right:4%;top:18%"></button>
+  </section>
+
+  <section id="escenarios" class="pantalla">
+    <h2 class="cabecera">ELIGE EL ESCENARIO</h2>
+    <div class="lista-esc" id="listaEsc"></div>
+    <button class="amuleto" data-id="a3" style="left:46%;bottom:6%"></button>
+  </section>
+
+  <section id="pelea" class="pantalla"></section>
+
+  <section id="victoria" class="pantalla">
+    <div class="victoria-mk">
+      <div class="gana" id="gana"></div>
+      <div class="foto-ganador" id="fotoGanador"></div>
+      <p class="frase-mk" id="fraseFinal"></p>
+      <div class="combo-zona">
+        <p class="combo-pista" id="comboPista"></p>
+        <div class="combo-entrada" id="comboEntrada"></div>
+        <div class="combo-botones"><button data-k="←">←</button><button data-k="→">→</button><button data-k="↑">↑</button><button data-k="↓">↓</button><button data-k="❤">❤</button></div>
+      </div>
+      <div class="botones-final">
+        <button class="btn-mk" id="btnOtra">↻ OTRO COMBATE</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="hud-amuletos" id="hudAmuletos"></div>
+
+  <script src="../../recursos/js/progreso.js"></script>
+  <script src="../../recursos/js/comun.js"></script>
+  <script src="../../recursos/js/combate.js"></script>
+  <script src="contenido.js"></script>
+  <script src="sala.js"></script>
+</body>
+</html>

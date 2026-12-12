@@ -5,7 +5,7 @@
    ========================================================= */
 (function () {
   var CLAVE = 'museoAmor.progreso.v1';
-  var SALAS_PRINCIPALES = [1, 2, 3, 4, 5, 6, 7];
+  var SALAS_PRINCIPALES = [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12];   // la 8 es el cuarto secreto
   var memoria = null; // respaldo si localStorage no está disponible
 
   function vacio() { return { visitadas: {}, completadas: {}, llave: false }; }

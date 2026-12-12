@@ -10,7 +10,7 @@
 
   if (!Progreso.secretoDesbloqueado()) {
     document.getElementById('bloqueado').classList.remove('oculto');
-    document.getElementById('progresoSecreto').textContent = 'Salas completadas: ' + Progreso.cuentaCompletas() + ' / 7';
+    document.getElementById('progresoSecreto').textContent = 'Salas completadas: ' + Progreso.cuentaCompletas() + ' / ' + Progreso.SALAS.length;
     return;
   }
 

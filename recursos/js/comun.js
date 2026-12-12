@@ -153,13 +153,21 @@
     }
   };
 
+  /* ---------- Guardar el estado de cada sala (en este dispositivo) ---------- */
+  Museo.estadoSala = function (n, valores) {
+    var k = 'museoAmor.sala.' + n, e = {};
+    try { e = JSON.parse(localStorage.getItem(k)) || {}; } catch (er) {}
+    if (valores) { for (var c in valores) e[c] = valores[c]; try { localStorage.setItem(k, JSON.stringify(e)); } catch (er) {} }
+    return e;
+  };
+
   /* ---------- Marcar sala como completada ---------- */
   Museo.completar = function (n, mensaje) {
     var yaEstaba = window.Progreso && Progreso.completada(n);
     if (window.Progreso) Progreso.completar(n);
     if (yaEstaba) return;
     setTimeout(function () {
-      Museo.toast('💝 ' + (mensaje || '¡Sala completada!') + '<br><small>Salas completadas: ' + Progreso.cuentaCompletas() + ' / 7</small>', 4200);
+      Museo.toast('💝 ' + (mensaje || '¡Sala completada!') + '<br><small>Salas completadas: ' + Progreso.cuentaCompletas() + ' / ' + Progreso.SALAS.length + '</small>', 4200);
       if (Progreso.secretoDesbloqueado()) {
         setTimeout(function () { Museo.toast('🗝️ Algo ha cambiado al final del pasillo…', 5000); }, 2200);
       }

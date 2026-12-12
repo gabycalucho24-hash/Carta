@@ -18,7 +18,11 @@ window.VESTIBULO = {
     { numero: 4, romano: 'IV',  titulo: 'Galería de recuerdos',      icono: '🖼️', color: '#e8c27a', carpeta: 'salas/sala-4-galeria-de-recuerdos/' },
     { numero: 5, romano: 'V',   titulo: 'Si pudiera guardar tu voz', icono: '🎙️', color: '#c79bff', carpeta: 'salas/sala-5-si-pudiera-guardar-tu-voz/' },
     { numero: 6, romano: 'VI',  titulo: 'Nuestro futuro',            icono: '🗝️', color: '#ffd27a', carpeta: 'salas/sala-6-nuestro-futuro/' },
-    { numero: 7, romano: 'VII', titulo: '¿Cuánto nos conocemos?',    icono: '💘', color: '#ff7aa2', carpeta: 'salas/sala-7-cuanto-nos-conocemos/' }
+    { numero: 7, romano: 'VII', titulo: '¿Cuánto nos conocemos?',    icono: '💘', color: '#ff7aa2', carpeta: 'salas/sala-7-cuanto-nos-conocemos/' },
+    { numero: 9, romano: 'IX', titulo: 'The Love Championship',       icono: '🥊', color: '#e10600', carpeta: 'salas/sala-9-ufc-the-love-championship/' },
+    { numero: 10, romano: 'X', titulo: 'Donde comenzó nuestra historia', icono: '🎖️', color: '#9bd94a', carpeta: 'salas/sala-10-call-of-duty-donde-comenzo/' },
+    { numero: 11, romano: 'XI', titulo: 'Nuestro combate favorito',   icono: '🐉', color: '#ff6a00', carpeta: 'salas/sala-11-mortal-kombat-nuestro-combate/' },
+    { numero: 12, romano: 'XII', titulo: 'Coachella: Our Little Universe', icono: '🎡', color: '#ff7eb6', carpeta: 'salas/sala-12-coachella-our-little-universe/' }
   ],
 
   cuartoSecreto: {
@@ -34,6 +38,10 @@ window.VESTIBULO = {
     { foto: 'vestibulo/fotos/cuadro-4.jpg', titulo: 'Donde quiero estar' },
     { foto: 'vestibulo/fotos/cuadro-5.jpg', titulo: 'Nuestro lugar' },
     { foto: 'vestibulo/fotos/cuadro-6.jpg', titulo: 'Siempre nosotros' },
-    { foto: 'vestibulo/fotos/cuadro-7.jpg', titulo: 'Lo que sigue' }
+    { foto: 'vestibulo/fotos/cuadro-7.jpg', titulo: 'Lo que sigue' },
+    { foto: 'vestibulo/fotos/cuadro-8.jpg', titulo: 'Campeones' },
+    { foto: 'vestibulo/fotos/cuadro-9.jpg', titulo: 'GG' },
+    { foto: 'vestibulo/fotos/cuadro-10.jpg', titulo: 'Round infinito' },
+    { foto: 'vestibulo/fotos/cuadro-11.jpg', titulo: 'Nuestro festival' }
   ]
 };

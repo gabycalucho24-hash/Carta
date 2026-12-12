@@ -1,0 +1,124 @@
+/* SALA 12 · COACHELLA: OUR LITTLE UNIVERSE (festival original) */
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@500;700;800&display=swap');
+:root { --fest: 'Pacifico', cursive; --pop: 'Poppins', var(--sans); }
+body { background: #1a0b2e; }
+.barra-sala .btn-musica { display: none; }
+#cielo { position: fixed; inset: 0; width: 100%; height: 100%; }
+#vista { overflow: hidden; touch-action: pan-y; }
+#festival { position: absolute; left: 0; top: 0; width: 3200px; height: 900px; will-change: transform; transition: transform .12s linear; background: linear-gradient(transparent 515px, #3b1f3f 515px, #241228); }
+
+.montanas { position: absolute; left: 0; right: 0; top: 330px; height: 320px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 160' preserveAspectRatio='none'%3E%3Cpath d='M0 120 L90 60 L170 100 L260 30 L350 95 L430 55 L520 110 L610 40 L700 90 L800 50 L800 160 L0 160Z' fill='%232b1640'/%3E%3Cpath d='M0 140 L120 95 L230 130 L330 85 L450 135 L560 90 L680 130 L800 100 L800 160 L0 160Z' fill='%231d0e30'/%3E%3C/svg%3E") 0 0 / 1600px 100% repeat-x; }
+.cartel { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; font: 800 15px var(--pop); letter-spacing: .15em; color: #fff; background: rgba(0, 0, 0, .5); padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .4); }
+.btn-fest { font: 800 15px var(--pop); letter-spacing: .06em; color: #2a0b3a; background: linear-gradient(90deg, #ffd36b, #ff7eb6); border: 0; border-radius: 999px; padding: 10px 20px; box-shadow: 0 0 20px rgba(255, 126, 182, .7); }
+.btn-fest.grande { font-size: 18px; padding: 14px 30px; }
+
+/* Rueda */
+.rueda-zona { position: absolute; left: 140px; top: 110px; width: 440px; height: 560px; cursor: pointer; }
+.rueda { position: absolute; left: 10px; top: 0; width: 420px; height: 420px; border-radius: 50%; border: 6px solid #fff3; animation: girarR 30s linear infinite; will-change: transform;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, .5) 0 1deg, transparent 1deg 30deg); box-shadow: 0 0 30px rgba(255, 180, 255, .4), inset 0 0 0 40px rgba(0, 0, 0, .15); }
+.rueda.rapida { animation-duration: 6s; }
+@keyframes girarR { to { transform: rotate(360deg); } }
+.rueda::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, #ffd36b 0 18px, transparent 19px); }
+.cabina-r { position: absolute; width: 52px; height: 44px; margin: -22px 0 0 -26px; border-radius: 10px 10px 16px 16px; background: var(--c); box-shadow: 0 0 14px var(--c); border: 0; font-size: 18px; animation: girarR 30s linear infinite reverse; }
+.rueda.rapida .cabina-r { animation-duration: 6s; }
+.rueda-base { position: absolute; left: 140px; top: 200px; width: 160px; height: 340px; background: linear-gradient(115deg, transparent 46%, #e7d7ff 46% 50%, transparent 50%), linear-gradient(65deg, transparent 46%, #e7d7ff 46% 50%, transparent 50%); }
+.rueda-zona .cartel { top: 545px; }
+
+/* Pista de baile */
+.pista { z-index: 4; position: absolute; left: 640px; top: 470px; width: 420px; height: 160px; border-radius: 50%; background: repeating-conic-gradient(rgba(255, 126, 182, .55) 0 15deg, rgba(107, 220, 255, .55) 15deg 30deg); box-shadow: 0 0 40px rgba(255, 126, 182, .6); }
+.pista .cartel { top: -40px; }
+.pista .btn-fest { position: absolute; left: 50%; bottom: -26px; transform: translateX(-50%); }
+.bailarines { position: absolute; left: 0; right: 0; top: -150px; height: 220px; display: flex; justify-content: center; gap: 30px; pointer-events: none; }
+.avatar { width: 92px; text-align: center; transform-origin: 50% 100%; }
+.avatar .cabeza { width: 80px; height: 80px; margin: 0 auto; border-radius: 50%; overflow: hidden; border: 4px solid var(--c); box-shadow: 0 0 20px var(--c); }
+.avatar .cabeza img { width: 100%; height: 100%; object-fit: cover; }
+.avatar .cuerpo { width: 56px; height: 76px; margin: -4px auto 0; border-radius: 24px 24px 8px 8px; background: var(--c); }
+.bailando .avatar { animation: bailar .5s ease-in-out infinite alternate; }
+.bailando .avatar:nth-child(2) { animation-delay: .25s; }
+.bailando.robot .avatar { animation: robot .4s steps(2) infinite; }
+.bailando.lento .avatar { animation: lento 1.6s ease-in-out infinite; }
+@keyframes bailar { from { transform: translateY(0) rotate(-8deg); } to { transform: translateY(-24px) rotate(8deg); } }
+@keyframes robot { 50% { transform: translateX(10px) rotate(4deg) scaleY(.92); } }
+@keyframes lento { 50% { transform: rotate(6deg) translateX(12px); } }
+.lento .bailarines { gap: 0; }
+
+/* Escenario */
+.escenario-fest { position: absolute; left: 1150px; top: 90px; width: 1150px; height: 560px; }
+.arco { position: absolute; left: 0; right: 0; top: 0; bottom: 0; border-radius: 400px 400px 0 0; background: linear-gradient(#2a1240, #120822); border: 10px solid #3b1d5c; box-shadow: 0 0 80px rgba(255, 126, 182, .5), inset 0 0 60px rgba(0, 0, 0, .7); }
+.pantalla-fest { position: absolute; background: #000; border: 6px solid #222; overflow: hidden; box-shadow: 0 0 40px rgba(107, 220, 255, .5); }
+.pantalla-fest img { width: 100%; height: 100%; object-fit: cover; animation: fundir 1s; }
+@keyframes fundir { from { opacity: 0; transform: scale(1.08); } }
+.pantalla-fest.central { left: 300px; top: 120px; width: 550px; height: 320px; cursor: pointer; }
+.pantalla-fest.lateral { top: 170px; width: 220px; height: 260px; }
+.pantalla-fest.izq { left: 50px; } .pantalla-fest.der { right: 50px; }
+.sorpresa { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px; background: radial-gradient(circle, #ff7eb6, #6b2bd9); color: #fff; font: 800 34px/1.3 var(--pop); animation: fundir 1s; }
+.titulo-escenario { position: absolute; left: 0; right: 0; top: 40px; text-align: center; font: 400 52px var(--fest); color: #fff; text-shadow: 0 0 20px #ff7eb6, 0 0 40px #6bdcff; }
+.luces-escenario { position: absolute; left: 60px; right: 60px; top: 455px; display: flex; justify-content: space-between; }
+.luces-escenario i { width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 0 30px 10px var(--l, #ff7eb6); animation: destello 1.2s ease-in-out infinite alternate; }
+.luces-escenario i:nth-child(2n) { --l: #6bdcff; animation-delay: .4s; } .luces-escenario i:nth-child(3n) { --l: #ffd36b; animation-delay: .8s; }
+@keyframes destello { to { opacity: .35; } }
+
+/* Puesto, cabina, VIP */
+.puesto { position: absolute; left: 2380px; top: 470px; width: 260px; height: 200px; cursor: pointer; }
+.toldo { height: 60px; background: repeating-linear-gradient(90deg, #ff7eb6 0 30px, #fff 30px 60px); border-radius: 10px 10px 30px 30px; }
+.mostrador { margin: 70px 10px 0; padding: 14px 6px; background: #5a2d82; color: #fff; text-align: center; font: 800 13px var(--pop); letter-spacing: .08em; border-radius: 6px; }
+.puesto span { position: absolute; left: 0; right: 0; top: 80px; text-align: center; font-size: 34px; }
+.cabina { position: absolute; left: 2700px; top: 440px; width: 170px; height: 240px; cursor: pointer; }
+.marco-cabina { width: 170px; height: 200px; border-radius: 14px; background: linear-gradient(135deg, #ffd36b, #ff7eb6); display: grid; place-items: center; font-size: 60px; box-shadow: 0 0 30px rgba(255, 211, 107, .6); }
+.cabina .cartel { top: 210px; }
+.vip { position: absolute; left: 2930px; top: 380px; width: 240px; height: 300px; cursor: pointer; }
+.carpa { position: absolute; inset: 0 0 60px; background: linear-gradient(#e8c27a, #8a6230); clip-path: polygon(50% 0, 100% 40%, 100% 100%, 0 100%, 0 40%); }
+.cuerda { position: absolute; left: 10px; right: 10px; top: 220px; height: 8px; background: #b3001e; border-radius: 4px; box-shadow: 0 0 8px #b3001e; }
+.vip.abierta .cuerda { transform: rotate(70deg); transform-origin: left; transition: transform 1s; }
+.vip-cartel { top: 250px; }
+.vip.abierta .carpa { box-shadow: 0 0 60px #ffd36b; filter: brightness(1.2); }
+.palmera { position: absolute; bottom: 220px; width: 20px; background: linear-gradient(90deg, #1a0d24, #3a1e46); border-radius: 10px; transform-origin: bottom; }
+.palmera::before { content: '🌴'; position: absolute; left: 50%; top: -70px; transform: translateX(-50%); font-size: 110px; filter: brightness(.25) saturate(0); }
+#publico { position: absolute; left: 0; bottom: 0; width: 3200px; height: 300px; pointer-events: none; z-index: 2; }
+.recuerdo-fest { position: absolute; width: 46px; height: 46px; border: 0; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, .6), transparent 70%); font-size: 26px; cursor: pointer; animation: flotarF 2s ease-in-out infinite; z-index: 3; }
+.recuerdo-fest.tomado { display: none; }
+@keyframes flotarF { 50% { transform: translateY(-10px); } }
+
+/* Navegación y HUD */
+.nav-fest { position: fixed; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: flex; align-items: center; justify-content: space-between; padding: 0 10px; z-index: 30; pointer-events: none; }
+.nav-fest button { pointer-events: auto; }
+.nav-fest .indicador { display: none; }
+.nav-fest button { width: 54px; height: 54px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .5); background: rgba(0, 0, 0, .45); color: #fff; font-size: 18px; }
+.indicador { width: 160px; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .2); position: relative; }
+.indicador i { position: absolute; top: 0; height: 100%; width: 50%; border-radius: 3px; background: linear-gradient(90deg, #ffd36b, #ff7eb6); }
+.hud-fest { position: fixed; left: 14px; top: 64px; z-index: 30; background: rgba(0, 0, 0, .55); border: 1px solid rgba(255, 126, 182, .6); border-radius: 12px; padding: 8px 14px; font: 600 13px/1.6 var(--pop); color: #fff; }
+
+/* Reproductor */
+.reproductor { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); width: min(620px, 96vw); z-index: 40; display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px;
+  background: rgba(30, 10, 50, .88); border: 1px solid rgba(255, 126, 182, .6); box-shadow: 0 10px 30px rgba(0, 0, 0, .5); color: #fff; font-family: var(--pop); }
+.disco { width: 44px; height: 44px; flex: none; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle, #ffd36b 0 6px, #111 7px 20px, #333 21px); font-size: 0; }
+.disco.girando { animation: girarR 2s linear infinite; }
+.info-cancion { flex: 1; min-width: 0; }
+.info-cancion b { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.info-cancion small { display: block; font-size: 11px; opacity: .7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.barra-rep { height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .2); margin-top: 4px; cursor: pointer; }
+.barra-rep i { display: block; height: 100%; width: 0; border-radius: 2px; background: #ff7eb6; }
+.reproductor button { background: none; border: 0; color: #fff; font-size: 18px; width: 34px; height: 34px; border-radius: 50%; }
+.reproductor button.play { background: linear-gradient(135deg, #ffd36b, #ff7eb6); color: #2a0b3a; width: 42px; height: 42px; }
+.vol { display: flex; align-items: center; gap: 4px; font-size: 14px; }
+.vol input { width: 80px; accent-color: #ff7eb6; }
+@media (max-width: 560px) { .vol input { width: 50px; } .info-cancion small { display: none; } }
+.lista-canciones button { display: block; width: 100%; text-align: left; padding: 10px 12px; margin-bottom: 6px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .15); background: rgba(255, 255, 255, .05); color: #fff; font: 600 1rem var(--pop); }
+.lista-canciones button.actual { border-color: #ff7eb6; background: rgba(255, 126, 182, .2); }
+
+/* Entrada */
+.entrada-fest { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px;
+  background: radial-gradient(ellipse at 50% 30%, rgba(255, 126, 182, .55), rgba(26, 11, 46, .96) 70%); transition: opacity 1s; }
+.entrada-fest.fuera { opacity: 0; pointer-events: none; }
+.pulsera { font: 800 13px var(--pop); letter-spacing: .2em; color: #2a0b3a; background: linear-gradient(90deg, #ffd36b, #ff7eb6, #6bdcff); padding: 8px 18px; border-radius: 6px; transform: rotate(-3deg); }
+.entrada-fest h1 { font: 400 clamp(2rem, 7vw, 4.4rem)/1.2 var(--fest); color: #fff; text-shadow: 0 0 30px #ff7eb6; margin: 20px 0 10px; }
+.entrada-fest p { max-width: 700px; font: italic 1.4rem/1.5 var(--serif); color: #ffe7f3; margin: 0 0 26px; }
+.modal.fest { background: linear-gradient(160deg, #3a1060, #1a0b2e); border-color: #ff7eb6; }
+.modal.fest .modal-titulo { font-family: var(--fest); color: #ffd36b; }
+.foto-cabina { background: #fff; padding: 12px 12px 40px; transform: rotate(var(--r)); box-shadow: 0 10px 20px rgba(0, 0, 0, .5); position: relative; }
+.foto-cabina img { margin: 0 !important; border-radius: 0 !important; width: 100%; height: 220px; object-fit: cover; }
+.foto-cabina span { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font: 400 18px var(--fest); color: #ff4f8b; }
+.flash { position: fixed; inset: 0; background: #fff; z-index: 200; animation: flash .6s forwards; pointer-events: none; }
+@keyframes flash { to { opacity: 0; } }
+.final-fest { text-align: center; }
+.final-fest h3 { font: 400 clamp(2rem, 5vw, 3rem) var(--fest); color: #fff; text-shadow: 0 0 20px #ff7eb6; margin: 10px 0; }

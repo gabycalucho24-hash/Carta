@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Sala IX · The Love Championship</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥊</text></svg>">
+  <link rel="stylesheet" href="../../recursos/css/base.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <!-- 1. Transmisión -->
+  <section id="transmision" class="pantalla activa">
+    <div class="tv-ruido"></div>
+    <div class="en-vivo"><i></i> EN VIVO</div>
+    <div class="tv-centro">
+      <small id="evento"></small>
+      <h1 id="titulo"></h1>
+      <h2 id="lema"></h2>
+      <div class="cara-a-cara"><div class="mini p1" id="miniP1"></div><span>VS</span><div class="mini p2" id="miniP2"></div></div>
+      <button class="btn-tv" id="btnEntrar">ENTRAR AL EVENTO ▶</button>
+    </div>
+    <div class="ticker"><b>ÚLTIMA HORA</b><div class="ticker-cinta"><span id="ticker"></span></div></div>
+  </section>
+
+  <!-- 2. Arena -->
+  <section id="arena" class="pantalla">
+    <div id="estadio">
+      <canvas id="publico" width="1600" height="900"></canvas>
+      <div class="foco-estadio f1"></div><div class="foco-estadio f2"></div><div class="foco-estadio f3"></div>
+      <div class="jumbo izq"><div class="jumbo-pantalla" id="jumboIzq"></div></div>
+      <div class="jumbo der"><div class="jumbo-pantalla" id="jumboDer"></div></div>
+      <div class="octagono"><div class="lona"><span>THE LOVE<br>CHAMPIONSHIP</span></div><div class="reja"></div></div>
+      <div class="pedestal-cinturon" id="cinturonPedestal"><div class="cinturon-mini"></div></div>
+      <!-- coleccionables escondidos -->
+      <button class="secreto s-corazon" data-id="corazon" title="?">💛</button>
+      <button class="secreto s-foto" data-id="foto" title="?">📸</button>
+      <button class="secreto s-carta" data-id="carta" title="?">✉️</button>
+      <div class="menu-arena">
+        <button class="btn-tv" id="btnPresentar">🎤 PRESENTACIÓN</button>
+        <button class="btn-tv rojo" id="btnPelear">🥊 ¡A PELEAR!</button>
+      </div>
+    </div>
+    <div class="hud-coleccion" id="hudColeccion"></div>
+  </section>
+
+  <!-- 3. Presentación -->
+  <section id="presentacion" class="pantalla">
+    <div class="humo"></div>
+    <div class="tarjetas" id="tarjetas"></div>
+    <button class="btn-tv" id="btnVolverArena1">◀ VOLVER AL OCTÁGONO</button>
+  </section>
+
+  <!-- 4. Selección -->
+  <section id="seleccion" class="pantalla">
+    <h2 class="titulo-sel">ELIGE A TU PELEADOR</h2>
+    <div class="selector" id="selector"></div>
+    <div class="modos">
+      <label><input type="radio" name="modo" value="1" checked> 1 jugador (contra la computadora)</label>
+      <label><input type="radio" name="modo" value="2"> 2 jugadores (mismo teclado)</label>
+    </div>
+    <div class="leyenda-teclas">
+      Jugador 1: <kbd>A</kbd><kbd>D</kbd> moverse · <kbd>W</kbd> saltar · <kbd>F</kbd> golpe · <kbd>G</kbd> defensa · <kbd>H</kbd> esquivar · <kbd>R</kbd> especial<br>
+      Jugador 2: <kbd>←</kbd><kbd>→</kbd> · <kbd>↑</kbd> · <kbd>J</kbd> golpe · <kbd>K</kbd> defensa · <kbd>L</kbd> esquivar · <kbd>I</kbd> especial
+    </div>
+    <button class="btn-tv rojo" id="btnComenzar">¡QUE COMIENCE LA PELEA!</button>
+  </section>
+
+  <!-- 5. Pelea -->
+  <section id="pelea" class="pantalla"></section>
+
+  <!-- 6. El verdadero campeón -->
+  <section id="campeon" class="pantalla">
+    <canvas id="confeti"></canvas>
+    <div class="campeon-contenido">
+      <div class="resultado" id="resultado"></div>
+      <div class="arbitro" title="El árbitro levanta el cinturón">🙌</div>
+      <div class="cinturon" id="cinturon">
+        <div class="placa-cinturon"><small>CAMPEONES</small><b id="nombresCinturon"></b><span id="textoCinturon"></span></div>
+      </div>
+      <p class="mensaje-final" id="mensajeFinal"></p>
+      <div class="botones-final">
+        <button class="btn-tv" id="btnRevancha">↻ REVANCHA</button>
+        <button class="btn-tv" id="btnVolverArena2">VOLVER AL OCTÁGONO</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="../../recursos/js/progreso.js"></script>
+  <script src="../../recursos/js/comun.js"></script>
+  <script src="../../recursos/js/combate.js"></script>
+  <script src="contenido.js"></script>
+  <script src="sala.js"></script>
+</body>
+</html>

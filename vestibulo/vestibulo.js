@@ -5,8 +5,8 @@
   var V = window.VESTIBULO;
   var ANCHO = 380;          // mitad del ancho del pasillo
   var ALTO = 440;           // altura del techo
-  var LARGO = 2750;         // largo del pasillo
-  var Z_PUERTAS = [-450, -750, -1050, -1350, -1650, -1950, -2250];
+  var LARGO = 3850;         // largo del pasillo
+  var Z_PUERTAS = [-450, -750, -1050, -1350, -1650, -1950, -2250, -2550, -2850, -3150, -3450];
   var mundo, puertas = [], entrando = false;
 
   document.getElementById('tituloMuseo').textContent = V.tituloMuseo;
@@ -14,7 +14,7 @@
   document.getElementById('textoPuerta').textContent = V.textoPuerta;
   document.title = V.tituloMuseo;
 
-  var desde = parseInt((location.search.match(/desde=(\d)/) || [])[1], 10);
+  var desde = parseInt((location.search.match(/desde=(\d+)/) || [])[1], 10);
 
   /* ---------------- ENTRADA ---------------- */
   polvoMagico();
@@ -40,7 +40,8 @@
     btn.onclick = function () { Museo.alternarSilencio(btn); };
 
     var inicio = { x: 0, z: -140, yaw: 0 };
-    if (desde >= 1 && desde <= 7) inicio = { x: 0, z: Z_PUERTAS[desde - 1] + 170, yaw: (desde % 2 ? -0.5 : 0.5) };
+    var idx = V.salas.map(function (s) { return s.numero; }).indexOf(desde);
+    if (idx >= 0) inicio = { x: 0, z: Z_PUERTAS[idx] + 170, yaw: (idx % 2 === 0 ? -0.5 : 0.5) };
     if (desde === 8) inicio = { x: 0, z: -LARGO + 420, yaw: Math.PI };
 
     mundo = new Mundo3D({
@@ -127,7 +128,7 @@
     info.grupo.classList.toggle('desbloqueada', abierta);
     info.hoja.innerHTML = abierta
       ? '<div class="icono">🗝️</div><div class="placa"><b>SALA VIII</b><span>El cuarto secreto</span></div><div class="pomo"></div>'
-      : '<div class="candado">🔒</div><div class="contador">' + Progreso.cuentaCompletas() + ' / 7 SALAS</div>' +
+      : '<div class="candado">🔒</div><div class="contador">' + Progreso.cuentaCompletas() + ' / ' + Progreso.SALAS.length + ' SALAS</div>' +
         '<div class="contador" style="font-size:10px;opacity:.8;margin:10px 20px 0;letter-spacing:.08em;line-height:1.4">Completa todas las salas para abrir esta puerta</div>';
   }
 
@@ -172,8 +173,8 @@
 
   function actualizarProgreso() {
     var n = Progreso.cuentaCompletas(), h = '';
-    for (var i = 1; i <= 7; i++) h += Progreso.completada(i) ? '❤️' : '🤍';
-    document.getElementById('hudProgreso').innerHTML = h + '<small>' + n + ' de 7 salas completadas</small>';
+    Progreso.SALAS.forEach(function (i) { h += Progreso.completada(i) ? '❤️' : '🤍'; });
+    document.getElementById('hudProgreso').innerHTML = h + '<small>' + n + ' de ' + Progreso.SALAS.length + ' salas completadas</small>';
   }
 
   /* ---------------- MINIMAPA ---------------- */
@@ -182,9 +183,9 @@
   mini.innerHTML = '<rect x="-38" y="0" width="76" height="290" rx="4" fill="rgba(140,23,52,.35)" stroke="rgba(232,194,122,.6)"/>' +
     Z_PUERTAS.map(function (z, i) {
       var iz = i % 2 === 0, cy = -z * escala;
-      var col = Progreso.completada(i + 1) ? '#ff6f9c' : '#e8c27a';
+      var num = V.salas[i].numero, col = Progreso.completada(num) ? '#ff6f9c' : '#e8c27a';
       return '<rect x="' + (iz ? -41 : 37) + '" y="' + (cy - 7) + '" width="4" height="14" fill="' + col + '"/>' +
-        '<text x="' + (iz ? -50 : 50) + '" y="' + (cy + 4) + '" font-size="10" fill="' + col + '" text-anchor="middle" font-family="sans-serif">' + (i + 1) + '</text>';
+        '<text x="' + (iz ? -50 : 50) + '" y="' + (cy + 4) + '" font-size="10" fill="' + col + '" text-anchor="middle" font-family="sans-serif">' + num + '</text>';
     }).join('') +
     '<rect x="-12" y="0" width="24" height="4" fill="' + (Progreso.secretoDesbloqueado() ? '#ffd27a' : '#555') + '"/>' +
     '<g id="miniYo"><circle r="5" fill="#fff"/><path d="M0 -12 L5 -3 L-5 -3Z" fill="#fff"/></g>';

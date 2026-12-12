@@ -1,6 +1,6 @@
 # ❤ El Museo de Nuestro Amor
 
-Un museo interactivo para recorrer nuestra historia: una entrada misteriosa, un pasillo en 3D por el que se camina con las flechas y se mira alrededor con el mouse, y 8 salas con su propia ambientación, mecánicas y actividades.
+Un museo interactivo para recorrer nuestra historia: una entrada misteriosa, un pasillo en 3D por el que se camina con las flechas y se mira alrededor con el mouse, y 12 salas con su propia ambientación, mecánicas y actividades (incluidas 4 salas especiales con videojuegos y un festival).
 
 No usa librerías externas: todo está hecho con HTML, CSS y JavaScript, así que funciona en computadora y celular.
 
@@ -12,7 +12,7 @@ No usa librerías externas: todo está hecho con HTML, CSS y JavaScript, así qu
 | Girar | Arrastrar el mouse (o Q / E) | Deslizar el dedo |
 | Entrar a una sala | Clic en su puerta | Tocar la puerta |
 
-El **Cuarto Secreto (Sala 8)** solo se abre cuando se visitan y completan las 7 salas. El progreso se guarda en el navegador de cada dispositivo.
+El **Cuarto Secreto (Sala 8)** solo se abre cuando se visitan y completan todas las demás salas (1–7 y 9–12). El progreso se guarda en el navegador de cada dispositivo.
 
 > Para probarlo sin completar todo, abre la página con `?llave=amor` al final de la dirección. Para borrar el progreso usa `?reiniciar=1`.
 
@@ -36,7 +36,20 @@ salas/
   sala-6-nuestro-futuro/           fotos/  musica/
   sala-7-cuanto-nos-conocemos/     fotos/  musica/
   sala-8-cuarto-secreto/           fotos/  musica/  audios/
+  sala-9-ufc-the-love-championship/        fotos/  musica/
+  sala-10-call-of-duty-donde-comenzo/      fotos/  musica/
+  sala-11-mortal-kombat-nuestro-combate/   fotos/  musica/
+  sala-12-coachella-our-little-universe/   fotos/  musica/
 ```
+
+### Salas especiales
+
+- **Sala 9 · The Love Championship:** transmisión en vivo, octágono con público, presentación de Gabriela y Roberto, combate arcade (1 o 2 jugadores), 3 objetos escondidos y el cinturón de campeones.
+- **Sala 10 · Donde comenzó nuestra historia:** sala de espera, selección de misiones y un mapa nocturno con fotos y placas por encontrar hasta llegar a la extracción.
+- **Sala 11 · Nuestro combate favorito:** selección de personajes y escenarios, combate y un combo secreto (lo revelan 3 amuletos escondidos) que desbloquea un mensaje de amor.
+- **Sala 12 · Coachella: Our Little Universe:** festival que pasa del atardecer a la noche, con reproductor de música, rueda de la fortuna, pista de baile, cabina de fotos, puesto de recuerdos y zona VIP. **Las canciones de Justin Bieber no vienen incluidas:** pon en `musica/` los archivos que tengas derecho a usar y agrégalos en su `contenido.js`.
+
+Los combates son caricaturescos (estrellas, corazones y «¡POW!»), sin sangre ni lesiones. Controles: jugador 1 con A/D, W, F, G, H y R; jugador 2 con las flechas, J, K, L e I. En el celular aparecen botones en pantalla.
 
 Cada sala tiene siempre los mismos archivos:
 
