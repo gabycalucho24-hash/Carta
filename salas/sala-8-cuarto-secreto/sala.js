@@ -128,13 +128,20 @@
   function cielo() {
     var c = document.getElementById('cielo'), x = c.getContext('2d'), est = [], luces = [];
     function tam() { c.width = innerWidth; c.height = innerHeight; } tam(); addEventListener('resize', tam);
-    for (var i = 0; i < 260; i++) est.push({ x: Math.random(), y: Math.random(), r: Math.random() * 1.4 + .2, f: Math.random() * 6, v: Math.random() * 0.002 + 0.0005 });
+    for (var i = 0; i < 180; i++) est.push({ x: Math.random(), y: Math.random(), r: Math.random() * 1.4 + .2, f: Math.random() * 6, v: Math.random() * 0.002 + 0.0005 });
     for (i = 0; i < 40; i++) luces.push({ x: Math.random(), y: Math.random(), r: 2 + Math.random() * 4, vy: 0.0002 + Math.random() * 0.0005, f: Math.random() * 6 });
     var fugaces = [];
+    var spr = document.createElement('canvas'); spr.width = spr.height = 64;
+    var sc = spr.getContext('2d'), sg = sc.createRadialGradient(32, 32, 0, 32, 32, 32);
+    sg.addColorStop(0, 'rgba(255,215,130,.9)'); sg.addColorStop(1, 'rgba(255,190,100,0)'); sc.fillStyle = sg; sc.fillRect(0, 0, 64, 64);
+    var fondo = null, fw = 0, fh = 0;
     (function dibujar(t) {
-      var g = x.createRadialGradient(c.width / 2, c.height * 0.4, 0, c.width / 2, c.height * 0.4, Math.max(c.width, c.height) * 0.8);
-      g.addColorStop(0, '#1a0f2e'); g.addColorStop(0.6, '#0a0614'); g.addColorStop(1, '#030208');
-      x.fillStyle = g; x.fillRect(0, 0, c.width, c.height);
+      if (!fondo || fw !== c.width || fh !== c.height) {
+        fw = c.width; fh = c.height;
+        fondo = x.createRadialGradient(c.width / 2, c.height * 0.4, 0, c.width / 2, c.height * 0.4, Math.max(c.width, c.height) * 0.8);
+        fondo.addColorStop(0, '#1a0f2e'); fondo.addColorStop(0.6, '#0a0614'); fondo.addColorStop(1, '#030208');
+      }
+      x.fillStyle = fondo; x.fillRect(0, 0, c.width, c.height);
       est.forEach(function (s) {
         var a = 0.4 + 0.6 * Math.abs(Math.sin(t * s.v + s.f));
         x.fillStyle = 'rgba(255,255,255,' + a + ')'; x.beginPath(); x.arc(s.x * c.width, s.y * c.height, s.r, 0, 7); x.fill();
@@ -142,9 +149,7 @@
       luces.forEach(function (l) {
         l.y -= l.vy; if (l.y < -0.05) { l.y = 1.05; l.x = Math.random(); }
         var px = (l.x + Math.sin(t / 3000 + l.f) * 0.01) * c.width, py = l.y * c.height;
-        var gl = x.createRadialGradient(px, py, 0, px, py, l.r * 4);
-        gl.addColorStop(0, 'rgba(255,215,130,.9)'); gl.addColorStop(1, 'rgba(255,190,100,0)');
-        x.fillStyle = gl; x.beginPath(); x.arc(px, py, l.r * 4, 0, 7); x.fill();
+        x.drawImage(spr, px - l.r * 4, py - l.r * 4, l.r * 8, l.r * 8);
       });
       if (Math.random() < 0.006) fugaces.push({ x: Math.random() * c.width, y: Math.random() * c.height * 0.4, t: 0 });
       fugaces = fugaces.filter(function (f) {

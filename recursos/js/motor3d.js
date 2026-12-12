@@ -93,9 +93,9 @@
         if (this.tiempoPaso > 0.38) { this.tiempoPaso = 0; if (window.Museo) Museo.sonido('paso'); }
       }
     }
-    var balanceo = 0;
-    this.camara.style.transform = 'translateZ(' + this.P + 'px) rotateX(' + this.pitch + 'rad) rotateY(' + this.yaw + 'rad) translate3d(' +
-      (-this.x).toFixed(1) + 'px,' + (this.ojo + balanceo).toFixed(1) + 'px,' + (-this.z).toFixed(1) + 'px)';
+    var tr = 'translateZ(' + this.P + 'px) rotateX(' + this.pitch.toFixed(4) + 'rad) rotateY(' + this.yaw.toFixed(4) + 'rad) translate3d(' +
+      (-this.x).toFixed(1) + 'px,' + this.ojo.toFixed(1) + 'px,' + (-this.z).toFixed(1) + 'px)';
+    if (tr !== this._ultimaTr) { this.camara.style.transform = tr; this._ultimaTr = tr; }
     if (this.op.alCuadro) this.op.alCuadro(this, dt);
   };
 

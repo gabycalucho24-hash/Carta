@@ -20,87 +20,63 @@
 
   function tex(n) { return 'background-image:url(' + TEX + n + '.png)'; }
 
-  /* ---------- Bloques con caras ocultas eliminadas ---------- */
-  var mapa = {};      // "x,y,z" -> tipo
-  var TIPOS = {
-    piedraC: { top: 'ladrillo-castillo', side: 'ladrillo-castillo' },
-    rosa: { top: 'ladrillo-rosa', side: 'ladrillo-rosa' },
-    tronco: { top: 'tronco-arriba', side: 'tronco' },
-    hojas: { top: 'hojas', side: 'hojas' },
-    tablas: { top: 'tablas', side: 'tablas' },
-    tejas: { top: 'tejas', side: 'tejas' },
-    vidrio: { top: 'vidrio', side: 'vidrio', transparente: true },
-    estante: { top: 'tablas', side: 'estanteria' },
-    arena: { top: 'arena', side: 'arena' }
-  };
-  function poner(x, y, z, t) { mapa[x + ',' + y + ',' + z] = t; }
-  function hay(x, y, z) { var t = mapa[x + ',' + y + ',' + z]; return t && !TIPOS[t].transparente; }
-
-  function construirBloques() {
-    var cont = document.createElement('div'); cont.className = 'grupo3d bloque'; mundo.camara.appendChild(cont);
-    var frag = document.createDocumentFragment();
-    Object.keys(mapa).forEach(function (k) {
-      var p = k.split(',').map(Number), x = p[0], y = p[1], z = p[2], t = TIPOS[mapa[k]];
-      var cx = x * B + B / 2, cy = -(y * B + B / 2), cz = z * B + B / 2, h = B / 2;
-      var caras = [
-        [!hay(x, y, z + 1), { x: cx, y: cy, z: cz + h }, t.side, 'oscuro1'],
-        [!hay(x, y, z - 1), { x: cx, y: cy, z: cz - h, ry: 180 }, t.side, 'oscuro2'],
-        [!hay(x + 1, y, z), { x: cx + h, y: cy, z: cz, ry: 90 }, t.side, 'oscuro2'],
-        [!hay(x - 1, y, z), { x: cx - h, y: cy, z: cz, ry: -90 }, t.side, 'oscuro1'],
-        [!hay(x, y + 1, z), { x: cx, y: cy - h, z: cz, rx: 90 }, t.top, ''],
-        [y > 0 && !hay(x, y - 1, z), { x: cx, y: cy + h, z: cz, rx: -90 }, t.top, 'oscuro3']
-      ];
-      caras.forEach(function (c) {
-        if (!c[0]) return;
-        var o = c[1]; o.w = B + 0.6; o.h = B + 0.6; o.clase = c[3]; o.estilo = tex(c[2]); o.padre = frag;
-        mundo.plano(o);
-      });
-    });
-    cont.appendChild(frag);
+  /* ---------- Cajas grandes (paredes enteras en pocas caras = más fluido) ---------- */
+  var OSC = [0, 0.12, 0.26, 0.4];
+  function estiloTex(n, o) {
+    var a = OSC[o || 0];
+    return 'background-image:' + (a ? 'linear-gradient(rgba(0,0,0,' + a + '),rgba(0,0,0,' + a + ')),' : '') + 'url(' + TEX + n + '.png);background-size:' + (a ? '100% 100%,' : '') + B + 'px ' + B + 'px';
   }
+  // Caja en coordenadas de bloque: x0..x1, y0..y1 (capas), z0..z1 (fin exclusivo)
+  function caja(x0, y0, z0, x1, y1, z1, lado, arriba, padre) {
+    arriba = arriba || lado;
+    var W = (x1 - x0) * B, H = (y1 - y0) * B, D = (z1 - z0) * B;
+    var cx = (x0 + x1) / 2 * B, cy = -(y0 + y1) / 2 * B, cz = (z0 + z1) / 2 * B;
+    var p = padre || bloques;
+    mundo.plano({ padre: p, x: cx, y: cy, z: z1 * B, w: W, h: H, estilo: estiloTex(lado, 1) });
+    mundo.plano({ padre: p, x: cx, y: cy, z: z0 * B, ry: 180, w: W, h: H, estilo: estiloTex(lado, 2) });
+    mundo.plano({ padre: p, x: x1 * B, y: cy, z: cz, ry: 90, w: D, h: H, estilo: estiloTex(lado, 2) });
+    mundo.plano({ padre: p, x: x0 * B, y: cy, z: cz, ry: -90, w: D, h: H, estilo: estiloTex(lado, 1) });
+    mundo.plano({ padre: p, x: cx, y: -y1 * B, z: cz, rx: 90, w: W, h: D, estilo: estiloTex(arriba, 0) });
+    if (y0 > 0) mundo.plano({ padre: p, x: cx, y: -y0 * B, z: cz, rx: -90, w: W, h: D, estilo: estiloTex(arriba, 3) });
+  }
+  var bloques = document.createElement('div'); bloques.className = 'grupo3d bloque'; mundo.camara.appendChild(bloques);
 
   /* ---------- Terreno: isla flotante ---------- */
-  var T = 4 * B;
-  for (var i = -N; i < N; i += 4) for (var j = -N; j < N; j += 4) {
-    mundo.plano({ x: i * B + T / 2, y: 0, z: j * B + T / 2, w: T + 1, h: T + 1, rx: 90, clase: 'suelo-voxel', estilo: tex('cesped-arriba') });
+  var T = 6 * B;
+  for (var i = -N; i < N; i += 6) for (var j = -N; j < N; j += 6) {
+    mundo.plano({ x: i * B + T / 2, y: 0, z: j * B + T / 2, w: T + 1, h: T + 1, rx: 90, clase: 'suelo-voxel', estilo: 'background-image:url(' + TEX + 'cesped-arriba.png)' });
   }
-  // Bordes de la isla (césped + tierra)
-  for (var s = -N; s < N; s += 4) {
-    [[s * B + T / 2, N * B, 0], [s * B + T / 2, -N * B, 180]].forEach(function (b) {
-      mundo.plano({ x: b[0], y: -B / 2 + B, z: b[1], w: T, h: B, ry: b[2], clase: 'borde-isla', estilo: tex('cesped-lado') });
-      mundo.plano({ x: b[0], y: B * 1.5 + B / 2, z: b[1], w: T, h: B * 2, ry: b[2], clase: 'borde-isla oscuro1', estilo: tex('tierra') });
-    });
-    [[N * B, s * B + T / 2, 90], [-N * B, s * B + T / 2, -90]].forEach(function (b) {
-      mundo.plano({ x: b[0], y: -B / 2 + B, z: b[1], w: T, h: B, ry: b[2], clase: 'borde-isla', estilo: tex('cesped-lado') });
-      mundo.plano({ x: b[0], y: B * 1.5 + B / 2, z: b[1], w: T, h: B * 2, ry: b[2], clase: 'borde-isla oscuro1', estilo: tex('tierra') });
+  for (var s0 = -N; s0 < N; s0 += 12) {
+    var L = 12 * B, m = s0 * B + L / 2;
+    [[m, N * B, 0, 'z'], [m, -N * B, 180, 'z'], [N * B, m, 90, 'x'], [-N * B, m, -90, 'x']].forEach(function (b) {
+      var px = b[3] === 'z' ? b[0] : b[0], pz = b[3] === 'z' ? b[1] : b[1];
+      mundo.plano({ x: px, y: B / 2, z: pz, w: L, h: B, ry: b[2], clase: 'borde-isla', estilo: 'background-image:url(' + TEX + 'cesped-lado.png)' });
+      mundo.plano({ x: px, y: B * 2, z: pz, w: L, h: B * 2, ry: b[2], clase: 'borde-isla', estilo: estiloTex('tierra', 2) });
     });
   }
-  // Pequeño estanque con arena
-  for (var ax = -10; ax <= -5; ax++) for (var az = -1; az <= 3; az++) {
-    if (ax === -10 || ax === -5 || az === -1 || az === 3) mundo.plano({ x: ax * B + B / 2, y: -1, z: az * B + B / 2, w: B, h: B, rx: 90, estilo: tex('arena') + ';background-size:100% 100%' });
-  }
-  mundo.plano({ x: -7.5 * B + B / 2, y: -2, z: 1 * B + B / 2, w: 4 * B, h: 3 * B, rx: 90, clase: 'agua', estilo: tex('agua') });
+  // Estanque con arena
+  mundo.plano({ x: -7.5 * B + B / 2, y: -1, z: 1 * B + B / 2, w: 6 * B, h: 5 * B, rx: 90, estilo: estiloTex('arena', 0) });
+  mundo.plano({ x: -7.5 * B + B / 2, y: -2, z: 1 * B + B / 2, w: 4 * B, h: 3 * B, rx: 90, clase: 'agua', estilo: 'background-image:url(' + TEX + 'agua.png)' });
 
   /* ---------- Castillo de Nosotros ---------- */
   var cx0 = -4, cx1 = 4, cz0 = -10, cz1 = -2;
-  for (var x = cx0; x <= cx1; x++) for (var z = cz0; z <= cz1; z++) {
-    var borde = x === cx0 || x === cx1 || z === cz0 || z === cz1;
-    if (!borde) continue;
-    var esquina = (x === cx0 || x === cx1) && (z === cz0 || z === cz1);
-    var alto = esquina ? 5 : 3;
-    for (var y = 0; y < alto; y++) {
-      if (z === cz1 && Math.abs(x) <= 1 && y < 2) continue;          // portón
-      poner(x, y, z, (esquina && y >= 3) || (z === cz1 && y === 2 && Math.abs(x) <= 1) ? 'rosa' : 'piedraC');
-    }
-    if (!esquina && (x + z) % 2 === 0) poner(x, 3, z, 'piedraC');     // almenas
-    if (esquina) poner(x, 5, z, 'rosa');
-  }
+  caja(-4, 0, -10, 5, 3, -9, 'ladrillo-castillo');              // muro trasero
+  caja(-4, 0, -9, -3, 3, -1, 'ladrillo-castillo');              // muro izquierdo
+  caja(4, 0, -9, 5, 3, -1, 'ladrillo-castillo');                // muro derecho
+  caja(-3, 0, -2, -1, 3, -1, 'ladrillo-castillo');              // frente izq
+  caja(2, 0, -2, 4, 3, -1, 'ladrillo-castillo');                // frente der
+  caja(-1, 2, -2, 2, 3, -1, 'ladrillo-rosa');                   // arco del portón
+  [[-5, -11], [4, -11], [-5, -2], [4, -2]].forEach(function (t) { // torres
+    caja(t[0], 0, t[1], t[0] + 2, 3, t[1] + 2, 'ladrillo-castillo');
+    caja(t[0], 3, t[1], t[0] + 2, 5, t[1] + 2, 'ladrillo-rosa');
+  });
+  [[-2, -2], [3, -2], [-1, -10], [1, -10], [-4, -7], [-4, -5], [4, -7], [4, -5]].forEach(function (c) { caja(c[0], 3, c[1], c[0] + 1, 4, c[1] + 1, 'ladrillo-castillo'); });
   // Muros como sólidos (dejando el portón)
-  solidos.push({ x1: cx0 * B, x2: (cx1 + 1) * B, z1: cz0 * B, z2: (cz0 + 1) * B });
-  solidos.push({ x1: cx0 * B, x2: (cx0 + 1) * B, z1: cz0 * B, z2: (cz1 + 1) * B });
-  solidos.push({ x1: cx1 * B, x2: (cx1 + 1) * B, z1: cz0 * B, z2: (cz1 + 1) * B });
-  solidos.push({ x1: cx0 * B, x2: -1 * B, z1: cz1 * B, z2: (cz1 + 1) * B });
-  solidos.push({ x1: 2 * B, x2: (cx1 + 1) * B, z1: cz1 * B, z2: (cz1 + 1) * B });
+  solidos.push({ x1: -5 * B, x2: 6 * B, z1: -11 * B, z2: -9 * B });
+  solidos.push({ x1: -5 * B, x2: -3 * B, z1: -11 * B, z2: 0 });
+  solidos.push({ x1: 4 * B, x2: 6 * B, z1: -11 * B, z2: 0 });
+  solidos.push({ x1: -5 * B, x2: -1 * B, z1: -2 * B, z2: -1 * B });
+  solidos.push({ x1: 2 * B, x2: 6 * B, z1: -2 * B, z2: -1 * B });
   // Corazón gigante flotando sobre el castillo
   var gC = mundo.grupo(B / 2, -7.5 * B, -6 * B + B / 2);
   var gC2 = document.createElement('div'); gC2.className = 'grupo3d gira'; gC2.style.animationDuration = '9s'; gC.appendChild(gC2);
@@ -109,41 +85,29 @@
 
   /* ---------- Casa del futuro ---------- */
   var hx0 = 6, hx1 = 10, hz0 = 0, hz1 = 4;
-  for (x = hx0; x <= hx1; x++) for (z = hz0; z <= hz1; z++) {
-    var bordeC = x === hx0 || x === hx1 || z === hz0 || z === hz1;
-    for (y = 0; y < 3 && bordeC; y++) {
-      if (z === hz1 && x === 8 && y < 2) continue;                           // puerta
-      if (z === hz1 && (x === 7 || x === 9) && y === 1) { poner(x, y, z, 'vidrio'); continue; }
-      if (x === hx0 && z === 2 && y === 1) { poner(x, y, z, 'vidrio'); continue; }
-      poner(x, y, z, 'tablas');
-    }
-    poner(x, 3, z, 'tejas');
-    if (x > hx0 && x < hx1 && z > hz0 && z < hz1) poner(x, 4, z, 'tejas');
-  }
-  poner(8, 5, 2, 'tejas');
+  caja(6, 0, 0, 11, 3, 5, 'tablas');
+  caja(6, 3, 0, 11, 4, 5, 'tejas');
+  caja(7, 4, 1, 10, 5, 4, 'tejas');
+  caja(8, 5, 2, 9, 6, 3, 'tejas');
+  [[7.5, 5 * B + 2, 0], [9.5, 5 * B + 2, 0]].forEach(function (v) { mundo.plano({ x: v[0] * B, y: -1.5 * B, z: v[1], w: B, h: B, estilo: tex('vidrio') + ';background-size:100% 100%' }); });
+  mundo.plano({ x: 6 * B - 2, y: -1.5 * B, z: 2.5 * B, ry: -90, w: B, h: B, estilo: tex('vidrio') + ';background-size:100% 100%' });
   solidos.push({ x1: hx0 * B, x2: (hx1 + 1) * B, z1: hz0 * B, z2: (hz1 + 1) * B });
-  var puertaCasa = mundo.plano({ x: 8 * B + B / 2, y: -B, z: (hz1 + 1) * B - 6, w: B, h: 2 * B, clase: 'puerta-casa sprite', estilo: tex('puerta') });
+  var puertaCasa = mundo.plano({ x: 8 * B + B / 2, y: -B, z: (hz1 + 1) * B + 2, w: B, h: 2 * B, clase: 'puerta-casa sprite', estilo: tex('puerta') });
   puertaCasa.onclick = function () { if (cerca(8 * B, 5 * B)) abrirCasa(); };
-  letrero(6.3 * B / B, 6 * B, 'Nuestra casa<br>del futuro', 0);
+  letrero(6.3, 6 * B, 'Nuestra casa<br>del futuro', 0);
 
   /* ---------- Árboles ---------- */
   [[-9, -9], [-10, 6], [-6, 9], [10, -9], [6, -11], [11, 9], [-11, -3]].forEach(function (a) {
     var tx = a[0], tz = a[1];
-    for (var y = 0; y < 4; y++) poner(tx, y, tz, 'tronco');
-    for (var dx = -1; dx <= 1; dx++) for (var dz = -1; dz <= 1; dz++) for (var dy = 3; dy <= 4; dy++) {
-      if (dx === 0 && dz === 0 && dy === 3) continue;
-      if (Math.abs(dx) + Math.abs(dz) === 2 && dy === 4) continue;
-      poner(tx + dx, dy, tz + dz, 'hojas');
-    }
-    poner(tx, 5, tz, 'hojas');
+    caja(tx, 0, tz, tx + 1, 3, tz + 1, 'tronco', 'tronco-arriba');
+    caja(tx - 1, 3, tz - 1, tx + 2, 5, tz + 2, 'hojas');
+    caja(tx, 5, tz, tx + 1, 6, tz + 1, 'hojas');
     solidos.push({ x1: tx * B, x2: (tx + 1) * B, z1: tz * B, z2: (tz + 1) * B });
   });
 
   /* ---------- Atril y libro mágico (dentro del castillo) ---------- */
-  poner(0, 0, -7, 'estante');
+  caja(0, 0, -7, 1, 1, -6, 'estanteria', 'tablas');
   solidos.push({ x1: 0, x2: B, z1: -7 * B, z2: -6 * B });
-
-  construirBloques();
 
   var gL = mundo.grupo(B / 2, -B - 70, -6.5 * B);
   mundo.plano({ padre: gL, w: 220, h: 220, rx: 90, y: 60, clase: 'aura-libro' });
@@ -158,10 +122,10 @@
     var p = posCofres[i % posCofres.length], px = p[0] * B + B / 2, pz = p[1] * B + B / 2;
     var g = mundo.grupo(px, -35, pz, 0, null, 'cofre bloque');
     var s = 70, h = s / 2;
-    mundo.plano({ padre: g, z: h, w: s, h: s, estilo: tex('cofre-frente'), clase: 'oscuro1' });
-    mundo.plano({ padre: g, z: -h, ry: 180, w: s, h: s, estilo: tex('cofre-lado'), clase: 'oscuro2' });
-    mundo.plano({ padre: g, x: h, ry: 90, w: s, h: s, estilo: tex('cofre-lado'), clase: 'oscuro2' });
-    mundo.plano({ padre: g, x: -h, ry: -90, w: s, h: s, estilo: tex('cofre-lado'), clase: 'oscuro1' });
+    mundo.plano({ padre: g, z: h, w: s, h: s, estilo: estiloTex('cofre-frente', 1) + ';background-size:100% 100%' });
+    mundo.plano({ padre: g, z: -h, ry: 180, w: s, h: s, estilo: estiloTex('cofre-lado', 2) + ';background-size:100% 100%' });
+    mundo.plano({ padre: g, x: h, ry: 90, w: s, h: s, estilo: estiloTex('cofre-lado', 2) + ';background-size:100% 100%' });
+    mundo.plano({ padre: g, x: -h, ry: -90, w: s, h: s, estilo: estiloTex('cofre-lado', 1) + ';background-size:100% 100%' });
     var tapa = mundo.grupo(0, -h, 0, 0, g, 'tapa');
     mundo.plano({ padre: tapa, rx: 90, w: s, h: s, estilo: tex('cofre-lado') });
     mundo.plano({ padre: g, y: -260, w: 60, h: 440, clase: 'rayo' });
@@ -182,7 +146,7 @@
     var p = posBloques[i % posBloques.length], px = p[0] * B + B / 2, pz = p[1] * B + B / 2;
     var g = mundo.grupo(px, -B / 2, pz, 0, null, 'misterio bloque'), h = B / 2;
     [{ z: h }, { z: -h, ry: 180 }, { x: h, ry: 90 }, { x: -h, ry: -90 }, { y: -h, rx: 90 }].forEach(function (o, k) {
-      o.padre = g; o.w = B; o.h = B; o.estilo = tex('bloque-misterio'); o.clase = 'f' + k + (k === 1 || k === 2 ? ' oscuro1' : '');
+      o.padre = g; o.w = B; o.h = B; o.estilo = estiloTex('bloque-misterio', k === 1 || k === 2 ? 1 : 0) + ';background-size:100% 100%'; o.clase = 'f' + k;
       mundo.plano(o);
     });
     var solido = { x1: px - h, x2: px + h, z1: pz - h, z2: pz + h }; solidos.push(solido);
@@ -218,7 +182,7 @@
     g2.className = 'grupo3d gira'; g2.style.animationDuration = (5 + Math.random() * 4) + 's'; g.appendChild(g2);
     mundo.plano({ padre: g2, w: 70, h: 70, clase: 'sprite', estilo: tex('corazon') });
   });
-  [[-1400, -1300, -1500], [900, -1200, -1700], [1600, -1400, 300], [-1700, -1100, 600], [200, -1500, 1500]].forEach(function (n) {
+  [[-1400, -1300, -1500], [900, -1200, -1700], [1600, -1400, 300]].forEach(function (n) {
     mundo.plano({ x: n[0], y: n[1], z: n[2], w: 520, h: 260, rx: 90, clase: 'nube3d', estilo: tex('nube') });
   });
 

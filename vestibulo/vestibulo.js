@@ -71,7 +71,7 @@
     m.plano({ x: 0, y: -170, z: -2, w: 220, h: 340, ry: 180, clase: 'puerta-entrada-int', html: 'ENTRADA' });
 
     // Lámparas del techo y su reflejo en el suelo
-    for (var z = -250; z > -LARGO + 100; z -= 300) {
+    for (var z = -250; z > -LARGO + 100; z -= 450) {
       m.plano({ x: 0, y: -ALTO + 2, z: z, w: 170, h: 170, rx: -90, clase: 'lampara' });
       m.plano({ x: 0, y: -2, z: z, w: 420, h: 420, rx: 90, clase: 'reflejo' });
     }
@@ -95,8 +95,8 @@
     g.style.setProperty('--color', s.color || '#ffd27a');
     var W = secreta ? 230 : 190, H = secreta ? 330 : 300;
     m.plano({ padre: g, x: 0, y: -H / 2 - 8, z: 0, w: W + 36, h: H + 26, clase: 'marco' });
-    m.plano({ padre: g, x: 0, y: -H / 2, z: 1, w: W, h: H, clase: 'hueco' });
-    var hoja = m.plano({ padre: g, x: 0, y: -H / 2, z: 2, w: W, h: H, clase: 'hoja3d' });
+    m.plano({ padre: g, x: 0, y: -H / 2, z: 3, w: W, h: H, clase: 'hueco' });
+    var hoja = m.plano({ padre: g, x: 0, y: -H / 2, z: 6, w: W, h: H, clase: 'hoja3d' });
     m.plano({ padre: g, x: 0, y: -3, z: 90, w: W + 60, h: 140, rx: 90, clase: 'alfombrilla' });
     // Apliques de luz a los lados
     m.plano({ padre: g, x: -W / 2 - 55, y: -250, z: 4, w: 90, h: 90, clase: 'aplique' });
@@ -219,7 +219,8 @@
     var c = document.getElementById('petalos'), x = c.getContext('2d'), ps = [];
     function tam() { c.width = innerWidth; c.height = innerHeight; }
     tam(); addEventListener('resize', tam);
-    for (var i = 0; i < 22; i++) ps.push(nuevo(true));
+    var movil = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+    for (var i = 0; i < (movil ? 8 : 14); i++) ps.push(nuevo(true));
     function nuevo(alAzar) {
       return { x: Math.random() * innerWidth, y: alAzar ? Math.random() * innerHeight : -20, s: 5 + Math.random() * 7, vy: 20 + Math.random() * 30, f: Math.random() * 6, r: Math.random() * 6 };
     }

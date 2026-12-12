@@ -109,9 +109,7 @@
       if (hayDatos) v = datos[Math.floor(i / n * datos.length * 0.7)] / 255;
       else v = sonando ? 0.25 + 0.35 * Math.abs(Math.sin(t / 180 + i * 0.5) * Math.sin(t / 430 + i * 0.13)) : 0.04 + 0.03 * Math.sin(t / 600 + i * 0.4);
       var h = v * H * 0.42;
-      var gr = x.createLinearGradient(0, H / 2 - h, 0, H / 2 + h);
-      gr.addColorStop(0, color); gr.addColorStop(0.5, '#fff3e0'); gr.addColorStop(1, color);
-      x.fillStyle = gr; x.globalAlpha = 0.75;
+      x.fillStyle = color; x.globalAlpha = 0.75;
       x.fillRect(i * bw + 2, H / 2 - h, bw - 4, h * 2);
     }
     x.globalAlpha = 1;
@@ -123,7 +121,7 @@
       else y = (sonando ? 30 : 6) * Math.sin(j / 30 + t / 200) * Math.sin(j / 140 + t / 900);
       j ? x.lineTo(j, H / 2 + y) : x.moveTo(j, H / 2 + y);
     }
-    x.shadowColor = color; x.shadowBlur = 12; x.stroke(); x.shadowBlur = 0;
+    x.globalAlpha = 0.35; x.lineWidth = 7; x.strokeStyle = color; x.stroke(); x.globalAlpha = 1; x.lineWidth = 2.5; x.strokeStyle = '#fff'; x.stroke();
     requestAnimationFrame(dibujar);
   })(0);
 

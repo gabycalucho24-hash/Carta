@@ -9,12 +9,12 @@ body { background: #120c0a; }
 .ventanal { position: absolute; left: 430px; top: 90px; width: 620px; height: 450px; border: 14px solid #e7dccb; border-radius: 6px; overflow: hidden; box-shadow: 0 0 80px rgba(150, 170, 255, .25), inset 0 0 0 4px #b9a98f; }
 #ciudad { display: block; }
 .marco-v { position: absolute; inset: 0; background: linear-gradient(90deg, transparent 49.3%, #e7dccb 49.3% 50.7%, transparent 50.7%); pointer-events: none; }
-.visillo { position: absolute; top: 0; bottom: 0; width: 120px; background: linear-gradient(90deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .08)); animation: brisa 6s ease-in-out infinite; transform-origin: top; }
+.visillo { position: absolute; top: 0; bottom: 0; width: 120px; background: linear-gradient(90deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .08)); }
 .v1 { left: 0; } .v2 { right: 0; animation-delay: -3s; }
 @keyframes brisa { 50% { transform: skewX(2deg); } }
 
-.obj { cursor: pointer; transition: transform .3s, filter .3s; }
-.obj:hover { transform: translateY(-6px) scale(1.04); filter: drop-shadow(0 0 18px rgba(255, 220, 150, .9)); }
+.obj { cursor: pointer; transition: transform .3s; }
+.obj:hover { transform: translateY(-6px) scale(1.04); }
 .obj.visto::after { content: '✦'; position: absolute; right: -8px; top: -8px; color: #ffd27a; font-size: 22px; text-shadow: 0 0 8px #ffd27a; }
 
 .corcho { position: absolute; left: 70px; top: 130px; width: 270px; height: 300px; padding: 14px; background: radial-gradient(circle, #c99a63 1px, transparent 2px) 0 0 / 8px 8px, #b6864f; border: 12px solid #6b4a2e; box-shadow: 0 16px 30px rgba(0, 0, 0, .5); }
@@ -46,8 +46,8 @@ body { background: #120c0a; }
 .mantel { position: absolute; left: 30px; right: 30px; top: 60px; height: 120px; border-radius: 8px 8px 30px 30px; background: linear-gradient(#fff, #efe4d6); box-shadow: 0 16px 24px rgba(0, 0, 0, .5); }
 .mantel::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 22px; background: repeating-linear-gradient(90deg, #d23d5f 0 10px, #fff 10px 20px); opacity: .6; border-radius: 0 0 30px 30px; }
 .sobre-mesa { position: absolute; left: 30px; right: 30px; top: 6px; display: flex; justify-content: space-around; align-items: flex-end; font-size: 44px; }
-.velita { animation: parpadeo 1.2s ease-in-out infinite alternate; filter: drop-shadow(0 0 12px #ffb870); }
-@keyframes parpadeo { to { filter: drop-shadow(0 0 4px #ffb870); } }
+.velita { animation: parpadeo 1.2s ease-in-out infinite alternate; text-shadow: 0 0 12px #ffb870; }
+@keyframes parpadeo { to { opacity: .8; } }
 .silla { position: absolute; top: 20px; width: 70px; height: 190px; border-radius: 14px 14px 4px 4px; background: linear-gradient(#7a3448, #4a1f2c); box-shadow: 0 10px 16px rgba(0, 0, 0, .5); }
 .s1 { left: -24px; } .s2 { right: -24px; }
 
@@ -60,8 +60,8 @@ body { background: #120c0a; }
 .tabla-consola { position: absolute; left: 0; right: 0; top: 96px; height: 22px; border-radius: 4px; background: linear-gradient(#9a7048, #5e4027); box-shadow: 0 12px 20px rgba(0, 0, 0, .5); }
 .pata-c { position: absolute; top: 118px; width: 14px; height: 110px; background: #4a3020; } .pata-c.p1 { left: 24px; } .pata-c.p2 { right: 24px; }
 .album { position: absolute; left: 30px; top: 18px; width: 140px; height: 80px; border-radius: 4px 10px 10px 4px; background: linear-gradient(90deg, #2f4a7a 0 12px, #3e65a8 12px); color: #ffe7b0; display: grid; place-items: center; font: 600 17px/1.1 var(--serif); text-align: center; box-shadow: 0 6px 12px rgba(0, 0, 0, .5); }
-.llave { position: absolute; left: 210px; top: 30px; font-size: 56px; filter: drop-shadow(0 0 14px #ffd27a); animation: brillaLlave 2s ease-in-out infinite; }
-@keyframes brillaLlave { 50% { filter: drop-shadow(0 0 28px #ffd27a); transform: rotate(-12deg); } }
+.llave { position: absolute; left: 210px; top: 30px; font-size: 56px; text-shadow: 0 0 18px #ffd27a; animation: brillaLlave 2s ease-in-out infinite; }
+@keyframes brillaLlave { 50% { transform: rotate(-12deg); } }
 
 .indicador { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); padding: 10px 22px; border-radius: 999px; background: rgba(20, 12, 10, .75); border: 1px solid rgba(232, 194, 122, .5); font: 600 15px var(--sans); color: #ffe7b0; white-space: nowrap; }
 

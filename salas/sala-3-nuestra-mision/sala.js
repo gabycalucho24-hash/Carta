@@ -3,7 +3,7 @@
   var C = window.SALA3;
   var W = 2400, H = 1800;                // tamaño del mapa
   var cv = document.getElementById('juego'), g = cv.getContext('2d');
-  var DPR = Math.min(2, window.devicePixelRatio || 1);
+  var DPR = Math.min(1.25, window.devicePixelRatio || 1);
   var fase = 'briefing';                 // briefing → autobus → caida → juego → final
   var jugador = { x: 600, y: 500, dir: 1, paso: 0, objetivo: null };
   var cam = { x: W / 2, y: H / 2, zoom: 0.4 };
@@ -279,7 +279,10 @@
     g.fillStyle = '#1d5fa8'; g.fillRect(0, 0, innerWidth, innerHeight);
     g.save();
     g.translate(innerWidth / 2, innerHeight / 2); g.scale(cam.zoom, cam.zoom); g.translate(-cam.x, -cam.y);
-    g.drawImage(mapa, 0, 0);
+    var vw = innerWidth / cam.zoom, vh = innerHeight / cam.zoom;
+    var sx0 = Math.max(0, cam.x - vw / 2 - 10), sy0 = Math.max(0, cam.y - vh / 2 - 10);
+    var sw = Math.min(W - sx0, vw + 20), sh = Math.min(H - sy0, vh + 20);
+    if (sw > 0 && sh > 0) g.drawImage(mapa, sx0, sy0, sw, sh, sx0, sy0, sw, sh);
     // Zona rosa (decorativa)
     var radio = 1500 - Math.sin(t / 8000) * 150;
     g.save(); g.beginPath(); g.rect(-500, -500, W + 1000, H + 1000); g.arc(W / 2, H / 2, radio, 0, 7, true);
@@ -295,8 +298,10 @@
       if (c.visto) { var s = 1 + Math.sin(t / 200) * 0.12; g.font = (34 * s) + 'px serif'; g.textAlign = 'center'; g.fillText('❤️', c.x, c.y - 26 + Math.sin(t / 300) * 5); }
     });
     // Arbustos y árboles ordenados por altura
-    var cosas = arbustos.map(function (a) { return { y: a.y, f: function () { arbusto(a, t); } }; })
-      .concat(arboles.map(function (a) { return { y: a.y, f: function () { arbol(a); } }; }));
+    var mx = cam.x - vw / 2 - 150, Mx = cam.x + vw / 2 + 150, my = cam.y - vh / 2 - 150, My = cam.y + vh / 2 + 200;
+    function visible(a) { return a.x > mx && a.x < Mx && a.y > my && a.y < My; }
+    var cosas = arbustos.filter(visible).map(function (a) { return { y: a.y, f: function () { arbusto(a, t); } }; })
+      .concat(arboles.filter(visible).map(function (a) { return { y: a.y, f: function () { arbol(a); } }; }));
     if (fase === 'juego' || fase === 'final') cosas.push({ y: jugador.y, f: function () { personaje(jugador.x, jugador.y, t, 1); } });
     cosas.sort(function (a, b) { return a.y - b.y; }).forEach(function (c) { c.f(); });
     // Caja especial
@@ -415,9 +420,11 @@
     g.font = '30px serif'; g.textAlign = 'center'; g.fillText('🎀', 0, -30);
     g.restore();
   }
+  var minimapaBase = null;
   function minimapa(t) {
     var mc = document.getElementById('minimapa'), x = mc.getContext('2d'), s = 200 / W;
-    x.drawImage(mapa, 0, 0, 200, 150);
+    if (!minimapaBase) { minimapaBase = document.createElement('canvas'); minimapaBase.width = 200; minimapaBase.height = 150; minimapaBase.getContext('2d').drawImage(mapa, 0, 0, 200, 150); }
+    x.drawImage(minimapaBase, 0, 0);
     C.ubicaciones.forEach(function (u, i) { x.fillStyle = est.recuerdos[i] ? '#6dff8f' : '#ffd23f'; x.beginPath(); x.arc(u.x * s, u.y * s, 4, 0, 7); x.fill(); });
     if (!est.preguntas) { x.fillStyle = '#b34dff'; x.fillRect(C.torre.x * s - 3, C.torre.y * s - 3, 7, 7); }
     if (est.cajaVisible && !est.caja && Math.floor(t / 300) % 2) { x.font = '12px serif'; x.fillText('🎁', C.cajaEspecial.x * s - 6, C.cajaEspecial.y * s + 4); }

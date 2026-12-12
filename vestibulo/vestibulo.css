@@ -124,10 +124,10 @@
     repeating-linear-gradient(90deg, rgba(0, 0, 0, .16) 0 2px, transparent 2px 19px),
     linear-gradient(180deg, #6a4128, #3d2315);
   box-shadow: inset 0 0 22px rgba(0, 0, 0, .65);
-  transition: transform 1.1s cubic-bezier(.5, 0, .3, 1), box-shadow .3s, filter .3s;
+  transition: transform 1.1s cubic-bezier(.5, 0, .3, 1), box-shadow .3s;
   display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 46px; text-align: center;
 }
-.puerta3d .hoja3d .icono { font-size: 34px; filter: drop-shadow(0 0 8px var(--color)); }
+.puerta3d .hoja3d .icono { font-size: 34px; text-shadow: 0 0 10px var(--color); }
 .puerta3d .placa {
   margin-top: 10px; width: 138px; padding: 8px 6px; border-radius: 6px; background: linear-gradient(#f5dba0, #b8873e); color: #3a1220;
   box-shadow: 0 3px 8px rgba(0, 0, 0, .6);
@@ -136,7 +136,7 @@
 .puerta3d .placa span { display: block; font: 600 17px/1.05 var(--serif); margin-top: 3px; }
 .puerta3d .pomo { position: absolute; right: 16px; top: 165px; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff2c4, #c9963f 60%, #6b4a26); }
 .puerta3d .visto { margin-top: 12px; font: 700 10px var(--sans); letter-spacing: .15em; color: #ffd6e0; text-shadow: 0 0 6px #ff6f9c; }
-.puerta3d:hover .hoja3d { box-shadow: inset 0 0 22px rgba(0, 0, 0, .4), 0 0 50px var(--color); filter: brightness(1.25); }
+.puerta3d:hover .hoja3d { box-shadow: inset 0 0 22px rgba(0, 0, 0, .2), 0 0 50px var(--color); }
 .puerta3d.abierta .hoja3d { transform: rotateY(-95deg); }
 .puerta3d .alfombrilla { border-radius: 8px; background: radial-gradient(ellipse, var(--color), transparent 70%); opacity: .35; pointer-events: none; }
 
@@ -152,7 +152,7 @@
 .puerta-secreta .inscripcion { font: italic 400 23px/1.2 var(--serif); color: #e8c27a; text-align: center; text-shadow: 0 0 12px rgba(232, 194, 122, .6); }
 .puerta-secreta .candado { font-size: 42px; margin-top: 30px; filter: drop-shadow(0 0 8px #000); }
 .puerta-secreta .contador { font: 700 13px var(--sans); color: #ffe7b0; letter-spacing: .2em; margin-top: 8px; }
-.puerta-secreta.desbloqueada .hoja3d { background: repeating-linear-gradient(90deg, rgba(0, 0, 0, .25) 0 2px, transparent 2px 22px), linear-gradient(#5b3a14, #2a170b); box-shadow: 0 0 60px #ffd27a, inset 0 0 30px rgba(0, 0, 0, .5); animation: brilloSecreto 2s ease-in-out infinite; }
+.puerta-secreta.desbloqueada .hoja3d { background: repeating-linear-gradient(90deg, rgba(0, 0, 0, .25) 0 2px, transparent 2px 22px), linear-gradient(#5b3a14, #2a170b); box-shadow: 0 0 70px #ffd27a, inset 0 0 30px rgba(0, 0, 0, .5); }
 @keyframes brilloSecreto { 50% { box-shadow: 0 0 110px #ffd27a, inset 0 0 30px rgba(0, 0, 0, .5); } }
 
 /* ---------- HUD ---------- */
@@ -175,3 +175,4 @@
 #destello { position: fixed; inset: 0; z-index: 90; background: #fff3dc; opacity: 0; pointer-events: none; transition: opacity .9s ease; }
 #destello.visible { opacity: 1; }
 .vista3d.pasillo::after { content: ''; position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, .55)); }
+.puerta3d .cara { transform-style: preserve-3d; }

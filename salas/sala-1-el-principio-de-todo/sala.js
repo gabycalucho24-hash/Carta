@@ -93,22 +93,24 @@
   for (var k = 0; k < 34; k++) {
     var pt = path.getPointAtLength(L * k / 33);
     var col = ['#ffd27a', '#ff9ec0', '#fff3c4'][k % 3];
-    bombillas += '<circle cx="' + pt.x + '" cy="' + (pt.y + 10) + '" r="7" fill="' + col + '" style="filter:drop-shadow(0 0 8px ' + col + ');animation:titila ' + (1.5 + (k % 5) * 0.4) + 's ease-in-out infinite alternate"/>';
+    bombillas += '<circle cx="' + pt.x + '" cy="' + (pt.y + 10) + '" r="16" fill="' + col + '" opacity=".25"/><circle cx="' + pt.x + '" cy="' + (pt.y + 10) + '" r="7" fill="' + col + '"/>';
   }
-  g.innerHTML = svg + bombillas + '<style>@keyframes titila{to{opacity:.45}}</style>';
+  g.innerHTML = svg + bombillas;
 
   /* Luces bokeh */
   var cv = document.getElementById('bokeh'), x = cv.getContext('2d'), ps = [];
-  for (var j = 0; j < 40; j++) ps.push({ x: Math.random() * 1600, y: Math.random() * 900, r: 6 + Math.random() * 28, v: 4 + Math.random() * 10, f: Math.random() * 6 });
+  var spr = document.createElement('canvas'); spr.width = spr.height = 64;
+  var sx = spr.getContext('2d'), sg = sx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  sg.addColorStop(0, 'rgba(255,215,150,.35)'); sg.addColorStop(1, 'rgba(255,180,150,0)'); sx.fillStyle = sg; sx.fillRect(0, 0, 64, 64);
+  for (var j = 0; j < 22; j++) ps.push({ x: Math.random() * 1600, y: Math.random() * 900, r: 6 + Math.random() * 28, v: 4 + Math.random() * 10, f: Math.random() * 6 });
   (function dibujar(t) {
     x.clearRect(0, 0, 1600, 900);
     ps.forEach(function (p) {
       p.y -= p.v / 60; if (p.y < -40) p.y = 940;
-      var a = 0.08 + 0.08 * Math.sin(t / 900 + p.f);
-      var gr = x.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
-      gr.addColorStop(0, 'rgba(255,215,150,' + a * 2 + ')'); gr.addColorStop(1, 'rgba(255,180,150,0)');
-      x.fillStyle = gr; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill();
+      x.globalAlpha = 0.5 + 0.5 * Math.sin(t / 900 + p.f);
+      x.drawImage(spr, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
     });
+    x.globalAlpha = 1;
     requestAnimationFrame(dibujar);
   })(0);
 

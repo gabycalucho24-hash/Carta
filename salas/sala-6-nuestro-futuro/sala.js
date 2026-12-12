@@ -103,7 +103,8 @@
     var gr = x.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#0b1030'); gr.addColorStop(0.7, '#3b2a5e'); gr.addColorStop(1, '#a8546c');
     x.fillStyle = gr; x.fillRect(0, 0, W, H);
     estrellas.forEach(function (e) { x.fillStyle = 'rgba(255,255,255,' + (0.35 + 0.35 * Math.sin(t / 600 + e.f)) + ')'; x.fillRect(e.x, e.y, 1.6, 1.6); });
-    x.fillStyle = '#fff6d8'; x.shadowColor = '#fff6d8'; x.shadowBlur = 30; x.beginPath(); x.arc(480, 80, 28, 0, 7); x.fill(); x.shadowBlur = 0;
+    var lg = x.createRadialGradient(480, 80, 20, 480, 80, 70); lg.addColorStop(0, 'rgba(255,246,216,.5)'); lg.addColorStop(1, 'rgba(255,246,216,0)'); x.fillStyle = lg; x.fillRect(410, 10, 140, 140);
+    x.fillStyle = '#fff6d8'; x.beginPath(); x.arc(480, 80, 28, 0, 7); x.fill();
     if (!fugaz && Math.random() < 0.004) fugaz = { x: Math.random() * W, y: 20 + Math.random() * 80, t: 0 };
     if (fugaz) {
       fugaz.t += 1; var fx = fugaz.x - fugaz.t * 6, fy = fugaz.y + fugaz.t * 2.5;

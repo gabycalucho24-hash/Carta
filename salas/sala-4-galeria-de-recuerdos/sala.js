@@ -36,7 +36,7 @@
     var g = mundo.grupo(x, 0, zc, ry);
     var obra = mundo.plano({ padre: g, x: 0, y: -270, z: 2, w: 300, h: 230, clase: 'obra', html: Museo.img(c.foto, c.titulo) });
     mundo.plano({ padre: g, x: 0, y: -95, z: 2, w: 210, h: 62, clase: 'cartela', html: '<b>' + Museo.esc(c.titulo) + '</b><small>' + Museo.esc(c.fecha) + '</small>' });
-    mundo.plano({ padre: g, x: 0, y: -250, z: 4, w: 480, h: 420, clase: 'haz' });
+    mundo.plano({ padre: g, x: 0, y: -300, z: 4, w: 360, h: 260, clase: 'haz' });
     mundo.plano({ padre: g, x: 0, y: -420, z: 20, w: 120, h: 16, clase: 'lampara-obra' });
     obra.onclick = function () { verObra(i); };
     c._el = obra;
@@ -62,7 +62,7 @@
   // Pantalla de videos al fondo
   var v0 = C.videos[0];
   var pant = mundo.plano({ x: 0, y: -270, z: -L + 4, w: 620, h: 350, clase: 'pantalla',
-    html: (v0 ? '<video src="' + Museo.esc(v0.src) + '" muted loop autoplay playsinline></video>' : '') + '<div class="play"><div><span>▶</span>Nuestros videos</div></div>' });
+    html: (v0 ? '<video src="' + Museo.esc(v0.src) + '#t=1" muted playsinline preload="metadata"></video>' : '') + '<div class="play"><div><span>▶</span>Nuestros videos</div></div>' });
   pant.onclick = abrirVideos;
 
   /* ---------- Visor de obras ---------- */

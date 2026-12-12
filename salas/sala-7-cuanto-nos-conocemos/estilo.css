@@ -4,7 +4,7 @@ body { background: #14061a; overflow-y: auto; }
 .telon { position: absolute; top: 0; bottom: 0; width: 16vw; background: repeating-linear-gradient(90deg, #8c0f2e 0 22px, #6a0a22 22px 44px); box-shadow: inset -20px 0 40px rgba(0, 0, 0, .6); }
 .telon.izq { left: 0; border-radius: 0 0 60% 0; } .telon.der { right: 0; border-radius: 0 0 0 60%; transform: scaleX(-1); }
 .cenefa { position: absolute; left: 0; right: 0; top: 0; height: 70px; background: radial-gradient(circle at 50% 0, #a8173d 60%, transparent 61%) 0 0 / 90px 90px repeat-x, linear-gradient(#a8173d, #7a0c28); }
-.foco { position: absolute; top: -10%; width: 30vw; height: 120%; background: linear-gradient(rgba(255, 240, 200, .22), transparent 80%); clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%); transform-origin: 50% 0; animation: barrer 6s ease-in-out infinite alternate; }
+.foco { will-change: transform; position: absolute; top: -10%; width: 30vw; height: 120%; background: linear-gradient(rgba(255, 240, 200, .22), transparent 80%); clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%); transform-origin: 50% 0; animation: barrer 6s ease-in-out infinite alternate; }
 .f1 { left: 5vw; } .f2 { left: 35vw; animation-delay: -2s; } .f3 { left: 65vw; animation-delay: -4s; }
 @keyframes barrer { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
 .luces { position: absolute; left: 16vw; right: 16vw; top: 78px; display: flex; justify-content: space-between; }
