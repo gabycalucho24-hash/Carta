@@ -18,7 +18,7 @@ window.SALA1 = {
 
   // El libro de "Cómo comenzó nuestra historia" (cada elemento es una página)
   comoComenzo: [
-    { titulo: 'Capítulo 1', texto: 'Todo empezó un día que parecía normal. Yo no estaba buscando a nadie… y entonces apareciste tú.' },
+    { titulo: 'Capítulo 1', texto: 'Todo empezó un día que estaba perdida. Yo no estaba buscando a nadie… y entonces apareciste tú.' },
     { titulo: 'Capítulo 2', texto: 'Recuerdo nuestra primera conversación. Hablamos de todo y de nada, y cuando me di cuenta ya era tardísimo.' },
     { titulo: 'Capítulo 3', texto: 'Después vinieron los mensajes de buenos días, las risas sin razón y esa sensación de que contigo todo era fácil.' },
     { titulo: 'Capítulo 4', texto: 'Y un día lo supe: quería que esta historia fuera nuestra para siempre.' }
