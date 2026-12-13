@@ -26,7 +26,7 @@ window.SALA11 = {
   // Mensajes graciosos y románticos durante el combate
   frases: [
     '¡Combo de cosquillas!',
-    'Ese golpe olía a perfume…',
+    'Ese golpe es de niña',
     '¿Pelea o coqueteo? El público no sabe',
     '¡Movimiento especial: mirada enamorada!',
     'Te dejo ganar esta ronda… mentira 😜',
