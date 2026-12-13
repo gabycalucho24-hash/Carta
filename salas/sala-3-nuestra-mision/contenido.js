@@ -11,23 +11,23 @@ window.SALA3 = {
   // Lugares del mapa: cada uno guarda un recuerdo
   ubicaciones: [
     { nombre: 'Café de la Primera Cita', icono: '☕', color: '#ff9f68', x: 420, y: 380,
-      recuerdo: { titulo: 'Nuestra primera cita', texto: 'Dos cafés, mil nervios y una conversación que no queríamos terminar.', foto: 'fotos/recuerdo-cafe.jpg' } },
+      recuerdo: { titulo: 'Nuestra primera cita', texto: 'Nuestra primera cita real fue en la playa cuando ambos estabamos tan tan nerviosos, recuerdo que llevo en el alma.', foto: 'fotos/recuerdo-cafe.jpg' } },
     { nombre: 'Parque del Primer Beso', icono: '🌳', color: '#7bd389', x: 900, y: 620,
-      recuerdo: { titulo: 'El primer beso', texto: 'El mundo se detuvo un segundo. Y desde entonces, gira distinto.', foto: 'fotos/recuerdo-parque.jpg' } },
+      recuerdo: { titulo: 'El primer beso', texto: 'El mundo se detuvo un segundo. Y desde entonces, gira distinto, esa banca del shooping es uno de mis recuerdos favoritos.', foto: 'fotos/recuerdo-parque.jpg' } },
     { nombre: 'Mirador de las Estrellas', icono: '🔭', color: '#8f9cff', x: 2020, y: 320,
-      recuerdo: { titulo: 'Contando estrellas', texto: 'Esa noche te dije que eras mi estrella favorita. Lo sostengo.', foto: 'fotos/recuerdo-mirador.jpg' } },
+      recuerdo: { titulo: 'Contando estrellas', texto: 'Esa noche te dije que eras mi estrella favorita, eres esa estrella mi estrellita que quiero que esté conmigo toda la vida.', foto: 'fotos/recuerdo-mirador.jpg' } },
     { nombre: 'Cine de las Risas', icono: '🎬', color: '#ff6f9c', x: 480, y: 1420,
-      recuerdo: { titulo: 'La película que no vimos', texto: 'Nos reímos tanto que no recuerdo de qué trataba la película. Solo te recuerdo a ti.', foto: 'fotos/recuerdo-cine.jpg' } },
+      recuerdo: { titulo: 'La película que no vimos', texto: 'Recuerdo tan bien ese 2 de abril del 2024, la pelicula fue los Caza Fantasmas.', foto: 'fotos/recuerdo-cine.jpg' } },
     { nombre: 'Playa de los Atardeceres', icono: '🏖️', color: '#ffd166', x: 2060, y: 1480,
-      recuerdo: { titulo: 'Nuestro atardecer', texto: 'El sol se escondía y yo solo pensaba: quiero ver todos los atardeceres contigo.', foto: 'fotos/recuerdo-playa.jpg' } }
+      recuerdo: { titulo: 'Nuestro atardecer', texto: 'El sol se escondía y yo solo pensaba: quiero ver todos los atardeceres contigo en cada rincon del mundo.', foto: 'fotos/recuerdo-playa.jpg' } }
   ],
 
   // Torre del Saber: preguntas sobre nuestra historia (correcta = número de la opción, empezando en 0)
   torre: { nombre: 'Torre del Saber', x: 1500, y: 1060 },
   preguntas: [
-    { pregunta: '¿Dónde fue nuestra primera cita?', opciones: ['En un café', 'En el cine', 'En la playa', 'En un parque'], correcta: 0 },
-    { pregunta: '¿Qué es lo que más nos gusta hacer juntos?', opciones: ['Pelear por el control', 'Reírnos de todo', 'Dormir', 'Nada'], correcta: 1 },
-    { pregunta: '¿Cuál es nuestra frase?', opciones: ['Hasta mañana', 'Encontrarnos siempre', 'Nos vemos', 'Ya fue'], correcta: 1 }
+    { pregunta: '¿Dónde fue nuestra primera cita?', opciones: ['En el Shopping', 'En el cine', 'En la playa', 'En el Mall'], correcta: 1 },
+    { pregunta: '¿Qué es lo que más nos gusta hacer juntos?', opciones: ['Pelear', 'Reírnos de todo', 'Dormir juntos', 'Nada'], correcta: 1 },
+    { pregunta: '¿Cuál es nuestra frase?', opciones: ['Hasta mañana', 'Te amo', 'Nos vemos', 'Ya fue'], correcta: 2 }
   ],
 
   corazones: 8,
