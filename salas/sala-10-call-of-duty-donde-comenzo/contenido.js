@@ -13,15 +13,15 @@ window.SALA10 = {
     titulo: 'SALA DE ESPERA · PARTIDA PRIVADA',
     subtitulo: 'Aquí comenzó todo.',
     jugadores: [
-      { gamertag: 'Gaby_xX', nivel: 'Nivel 155', emblema: '🦋', foto: 'fotos/gabriela.jpg' },
-      { gamertag: 'Roberto_GG', nivel: 'Nivel 155', emblema: '🐺', foto: 'fotos/roberto.jpg' }
+      { gamertag: 'GabCalucho', nivel: 'Nivel 155', emblema: '🦋', foto: 'fotos/gabriela.jpg' },
+      { gamertag: 'Thorfin', nivel: 'Nivel 155', emblema: '🐺', foto: 'fotos/roberto.jpg' }
     ],
     chat: [
-      { de: 'Roberto_GG', texto: 'gg, buena partida' },
-      { de: 'Gaby_xX', texto: 'jaja gracias, tú también' },
-      { de: 'Roberto_GG', texto: '¿jugamos otra?' },
-      { de: 'Gaby_xX', texto: 'dale 🙂' },
-      { de: 'Sistema', texto: '>> Se ha formado un escuadrón que durará para siempre.' }
+      { de: 'Thorfin', texto: 'Messi es mejor que Cristiano' },
+      { de: 'GabCalucho', texto: 'estas soñando tu' },
+      { de: 'Thorfin', texto: '¿jugamos otra?' },
+      { de: 'GabCalucho', texto: 'Jsjsjs si' },
+      { de: 'Sistema', texto: '>> Se ha formado un Duo que durará para siempre.' }
     ]
   },
 
@@ -35,15 +35,15 @@ window.SALA10 = {
   // Fotografías escondidas en el mapa (x, y = posición en el mapa de 2600 × 1800)
   fotos: [
     { x: 420, y: 360, foto: 'fotos/foto-1.jpg', titulo: 'Nuestra primera partida juntos', texto: 'Ese día no sabía que estaba conociendo a alguien tan importante.' },
-    { x: 1350, y: 300, foto: 'fotos/foto-2.jpg', titulo: 'Las madrugadas jugando', texto: '«Una más y nos dormimos»… nunca era una más.' },
-    { x: 2200, y: 520, foto: 'fotos/foto-3.jpg', titulo: 'Cuando hablamos por primera vez', texto: 'Tu voz por los audífonos se volvió mi sonido favorito.' },
-    { x: 700, y: 1350, foto: 'fotos/foto-4.jpg', titulo: 'Nuestro primer encuentro', texto: 'Dejaste de ser un nombre en la pantalla para ser mi persona.' },
-    { x: 1900, y: 1400, foto: 'fotos/foto-5.jpg', titulo: 'Equipo para siempre', texto: 'El mejor escuadrón es el que formamos tú y yo.' }
+    { x: 1350, y: 300, foto: 'fotos/foto-2.jpg', titulo: 'Las tardes jugando', texto: '«Una más y ya»… nunca era una más.' },
+    { x: 2200, y: 520, foto: 'fotos/foto-3.jpg', titulo: 'Cuando hablamos por primera vez', texto: 'Tu voz y tus chistes agrios por los audífonos se volvió mi sonido favorito.' },
+    { x: 700, y: 1350, foto: 'fotos/foto-4.jpg', titulo: 'Nuestro primer encuentro', texto: 'Dejaste de ser Thorfin en la pantalla para ser mi Roberto.' },
+    { x: 1900, y: 1400, foto: 'fotos/foto-5.jpg', titulo: 'Equipo para siempre', texto: 'El mejor Duo es el que formamos tú y yo.' }
   ],
 
   // Coleccionables: placas con momentos de la relación
   placas: [
-    { x: 260, y: 900, nombre: 'Placa: "GG"', texto: 'La primera palabra que nos dijimos fue «GG». Buena partida, sí… la mejor.' },
+    { x: 260, y: 900, nombre: 'Placa: "Messi es mejor que Cristiano"', texto: 'La primera babosada que nos dijiste fue esa.' },
     { x: 1050, y: 820, nombre: 'Placa: "Revive"', texto: 'Cada vez que caía, tú venías a revivirme. En el juego y en la vida.' },
     { x: 1620, y: 900, nombre: 'Placa: "Escuadrón"', texto: 'Nunca me sentí tan en equipo como contigo.' },
     { x: 2420, y: 1100, nombre: 'Placa: "Racha"', texto: 'Nuestra mejor racha: todos los días que llevamos juntos.' },
@@ -52,7 +52,7 @@ window.SALA10 = {
 
   zonas: [
     { x: 420, y: 360, nombre: 'ZONA ALFA · EL PRIMER LOBBY' },
-    { x: 1350, y: 300, nombre: 'PUESTO BRAVO · MADRUGADAS' },
+    { x: 1350, y: 300, nombre: 'PUESTO BRAVO · TARDES' },
     { x: 2200, y: 520, nombre: 'TORRE CHARLIE · EL PRIMER AUDIO' },
     { x: 700, y: 1350, nombre: 'BASE DELTA · EL ENCUENTRO' },
     { x: 1900, y: 1400, nombre: 'SECTOR ECO · ESCUADRÓN' }
