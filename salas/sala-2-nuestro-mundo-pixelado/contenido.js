@@ -9,7 +9,7 @@ window.SALA2 = {
 
   castillo: {
     nombre: 'El Castillo de Nosotros',
-    mensaje: 'Este castillo representa nuestra relación: lo construimos bloque a bloque, con paciencia, con risas y con muchísimo amor. Cada muro es un día que elegimos quedarnos.'
+    mensaje: 'Este castillo representa nuestra relación: lo construimos bloque a bloque, con paciencia, con peleas, con risas y con muchísimo amor. Cada muro es un día que elegimos quedarnos.'
   },
 
   casa: {
@@ -28,7 +28,7 @@ window.SALA2 = {
 
   // Bloques misteriosos que esconden mensajes
   bloques: [
-    'Bloque roto, mensaje encontrado: te quiero más que a los diamantes.',
+    'Bloque roto, mensaje encontrado: te amo más que a los diamantes.',
     'Dato secreto: cuando me escribes, sonrío como tonta.',
     'Si este mundo tuviera un modo creativo, crearía mil días más contigo.',
     'Nivel de amor: infinito. No hay barra que lo mida.'
@@ -41,5 +41,5 @@ window.SALA2 = {
   },
 
   diamantes: 7,
-  recompensa: '¡Encontraste todos los diamantes! Tu recompensa: un vale por un día entero de aventuras conmigo, sin celulares, solo nosotros. 💎'
+  recompensa: '¡Encontraste todos los diamantes! Tu recompensa: un vale por un día entero de aventuras conmigo, sin celulares, solo nosotros, con millones de risas y muchos muchos besos. 💎'
 };
