@@ -18,7 +18,7 @@ window.SALA9 = {
 
   peleadores: [
     {
-      nombre: 'Gabriela', apodo: '"La Reina del Corazón"', foto: 'fotos/gabriela.jpg',
+      nombre: 'Michelle', apodo: '"GabCalucho"', foto: 'fotos/gabriela.jpg',
       color: '#ff4f8b', color2: '#3a1240', guante: '#ffd23f', faja: '#ffffff', emblema: '👑',
       record: '∞ - 0 - 0', esquina: 'Esquina roja',
       frase: 'Vine a ganar… pero si pierdo contra ti, igual gano.',
