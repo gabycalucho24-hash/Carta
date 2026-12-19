@@ -19,11 +19,11 @@ window.SALA2 = {
 
   // Cofres: cada uno guarda un recuerdo, una foto o un mensaje
   cofres: [
-    { titulo: 'Cofre del primer recuerdo', foto: 'fotos/cofre-1.jpg', mensaje: 'El primer recuerdo que guardé de ti fue tu risa. Desde entonces la busco todos los días.' },
-    { titulo: 'Cofre de las aventuras', foto: 'fotos/cofre-2.jpg', mensaje: 'Contigo hasta perderse es una aventura bonita.' },
+    { titulo: 'Cofre del primer recuerdo', foto: 'fotos/cofre-1.webp', mensaje: 'El primer recuerdo que guardé de ti fue tu risa. Desde entonces la busco todos los días.' },
+    { titulo: 'Cofre de las aventuras', foto: 'fotos/cofre-2.webp', mensaje: 'Contigo hasta perderse es una aventura bonita.' },
     { titulo: 'Cofre de los abrazos', foto: 'fotos/cofre-3.jpg', mensaje: 'Si pudiera guardar un abrazo tuyo en un cofre, lo abriría en cada día gris.' },
     { titulo: 'Cofre de las risas', foto: 'fotos/cofre-4.jpg', mensaje: 'Nadie me hace reír como tú. Nadie.' },
-    { titulo: 'Cofre del tesoro real', foto: 'fotos/cofre-5.jpg', mensaje: 'Busqué tesoros por todo este mundo, pero el verdadero tesoro siempre fuiste tú.' }
+    { titulo: 'Cofre del tesoro real', foto: 'fotos/cofre-5.webp', mensaje: 'Busqué tesoros por todo este mundo, pero el verdadero tesoro siempre fuiste tú.' }
   ],
 
   // Bloques misteriosos que esconden mensajes

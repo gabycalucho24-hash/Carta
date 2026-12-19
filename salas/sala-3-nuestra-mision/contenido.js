@@ -11,13 +11,13 @@ window.SALA3 = {
   // Lugares del mapa: cada uno guarda un recuerdo
   ubicaciones: [
     { nombre: 'Café de la Primera Cita', icono: '☕', color: '#ff9f68', x: 420, y: 380,
-      recuerdo: { titulo: 'Nuestra primera cita', texto: 'Nuestra primera cita real fue en la playa cuando ambos estabamos tan tan nerviosos, recuerdo que llevo en el alma.', foto: 'fotos/recuerdo-cafe.jpg' } },
+      recuerdo: { titulo: 'Nuestra primera cita', texto: 'Nuestra primera cita real fue en la playa cuando ambos estabamos tan tan nerviosos, recuerdo que llevo en el alma.', foto: 'fotos/recuerdo-cafe.webp' } },
     { nombre: 'Parque del Primer Beso', icono: '🌳', color: '#7bd389', x: 900, y: 620,
-      recuerdo: { titulo: 'El primer beso', texto: 'El mundo se detuvo un segundo. Y desde entonces, gira distinto, esa banca del shooping es uno de mis recuerdos favoritos.', foto: 'fotos/recuerdo-parque.jpg' } },
+      recuerdo: { titulo: 'El primer beso', texto: 'El mundo se detuvo un segundo. Y desde entonces, gira distinto, esa banca del shooping es uno de mis recuerdos favoritos.', foto: 'fotos/recuerdo-parque.webp' } },
     { nombre: 'Mirador de las Estrellas', icono: '🔭', color: '#8f9cff', x: 2020, y: 320,
-      recuerdo: { titulo: 'Contando estrellas', texto: 'Esa noche te dije que eras mi estrella favorita, eres esa estrella mi estrellita que quiero que esté conmigo toda la vida.', foto: 'fotos/recuerdo-mirador.jpg' } },
+      recuerdo: { titulo: 'Contando estrellas', texto: 'Esa noche te dije que eras mi estrella favorita, eres esa estrella mi estrellita que quiero que esté conmigo toda la vida.', foto: 'fotos/recuerdo-mirador.webp' } },
     { nombre: 'Cine de las Risas', icono: '🎬', color: '#ff6f9c', x: 480, y: 1420,
-      recuerdo: { titulo: 'La película que no vimos', texto: 'Recuerdo tan bien ese 2 de abril del 2024, la pelicula fue los Caza Fantasmas.', foto: 'fotos/recuerdo-cine.jpg' } },
+      recuerdo: { titulo: 'La película que no vimos', texto: 'Recuerdo tan bien ese 2 de abril del 2024, la pelicula fue los Caza Fantasmas.', foto: 'fotos/recuerdo-cine.webp' } },
     { nombre: 'Playa de los Atardeceres', icono: '🏖️', color: '#ffd166', x: 2060, y: 1480,
       recuerdo: { titulo: 'Nuestro atardecer', texto: 'El sol se escondía y yo solo pensaba: quiero ver todos los atardeceres contigo en cada rincon del mundo.', foto: 'fotos/recuerdo-playa.jpg' } }
   ],

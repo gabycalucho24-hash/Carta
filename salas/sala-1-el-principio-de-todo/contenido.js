@@ -27,11 +27,11 @@ window.SALA1 = {
   // Línea del tiempo: cada fecha abre una cápsula
   // Cada cápsula puede tener: fotos (lista), texto, video (archivo en videos/) y audio (archivo en musica/)
   lineaDelTiempo: [
-    { fecha: 'Julio 2023', titulo: 'Sé que nos conocimos en Junio, pero cuando nos habalmos directamente fue el dia de tu cumpleaños', texto: 'El universo nos puso en el mismo lugar, a la misma hora. Gracias, casualidad.', fotos: ['fotos/capsula-1.jpg'] },
-    { fecha: 'Enero 2024', titulo: 'Nuestra primera cita', texto: 'Estaba tan nerviosa que casi no comí. Recuerdo tanto ese huevo kinder.', fotos: ['fotos/capsula-2a.jpg', 'fotos/capsula-2b.jpg'] },
-    { fecha: 'Mar 2024', titulo: 'El primer "te quiero"', texto: 'Lo dijimos casi al mismo tiempo, e tan hermoso que aun sigamos siendo tan cursis.', fotos: ['fotos/capsula-3.jpg'], audio: 'musica/audio-capsula.mp3' },
+    { fecha: 'Julio 2023', titulo: 'Sé que nos conocimos en Junio, pero cuando nos habalmos directamente fue el dia de tu cumpleaños', texto: 'El universo nos puso en el mismo lugar, a la misma hora. Gracias, casualidad.', fotos: ['fotos/capsula-1.jpeg'] },
+    { fecha: 'Enero 2024', titulo: 'Nuestra primera cita', texto: 'Estaba tan nerviosa que casi no comí. Recuerdo tanto ese huevo kinder.', fotos: ['fotos/capsula-2a.webp', 'fotos/capsula-2b.jpg'] },
+    { fecha: 'Mar 2024', titulo: 'El primer "te quiero"', texto: 'Lo dijimos casi al mismo tiempo, e tan hermoso que aun sigamos siendo tan cursis.', fotos: ['fotos/capsula-3.webp'], audio: 'musica/audio-capsula.mp3' },
     { fecha: 'Febrero 2025', titulo: 'Nuestro primer viaje', texto: 'Nuestro primer viaje fue en 2025, fue tan magico que fue hasta a Ambato mismo, de hecho nuestra primera vez durmiendo juntos fue allá.', fotos: ['fotos/capsula-4a.jpg', 'fotos/capsula-4b.jpg', 'fotos/capsula-4c.jpg'] },
-    { fecha: 'Febero 2024', titulo: 'Nuestro primer beso', texto: 'Ese día entendí que mi lugar favorito en el mundo es a tu lado.', fotos: ['fotos/capsula-5.jpg'], video: 'videos/capsula-video.mp4' },
+    { fecha: 'Febero 2024', titulo: 'Nuestro primer beso', texto: 'Ese día entendí que mi lugar favorito en el mundo es a tu lado.', fotos: ['fotos/capsula-5.webp'], video: 'videos/capsula-video.mp4' },
     { fecha: 'Hoy', titulo: 'Y seguimos escribiendo', texto: 'Cada día contigo es una página nueva. Esta cápsula sigue abierta, esperando lo que viene.', fotos: ['fotos/capsula-6.jpg'] }
   ],
 
